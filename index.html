@@ -8,14 +8,14 @@
     :root {
       /* Cordys CRM semantic theme tokens, mirroring the source app's --primary-* and --text-n* variables. */
       --primary-0: #008f96;
-      --primary-1: #00a4aa;
+      --primary-1: #00A6AB;
       --primary-2: #35b9bd;
       --primary-3: #72d0d2;
       --primary-4: #9edfe1;
       --primary-5: #c7ebec;
       --primary-6: #e2f6f6;
       --primary-7: #f1fbfb;
-      --primary-8: #00a4aa;
+      --primary-8: #00A6AB;
       --text-n1: #333333;
       --text-n2: #666666;
       --text-n4: #999999;
@@ -159,8 +159,8 @@
     .detail-tab-panel .btn:disabled { opacity: .45; cursor: not-allowed; }
     .btn { height: 36px; border-radius: var(--border-radius-medium, 6px); border: 1px solid var(--text-n7); padding: 0 15px; color: var(--text-n1); background: var(--text-n10); display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: all .18s; }
     .btn:hover { border-color: var(--primary-1); color: var(--primary-8); background: var(--primary-7); }
-    .btn.primary { background: var(--primary-8); border-color: var(--primary-8); color: var(--text-n10); box-shadow: var(--box-base-shadow); }
-    .btn.primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+    .btn.primary { background: var(--primary-2); border-color: var(--primary-2); color: var(--text-n10); box-shadow: var(--box-base-shadow); }
+    .btn.primary:hover { background: var(--primary-8); border-color: var(--primary-8); }
     .btn.ghost { border-color: transparent; background: transparent; }
     .btn.danger { color: var(--danger); }
     .btn.small { height: 30px; padding: 0 10px; font-size: 13px; }
@@ -954,7 +954,7 @@
 
     /* 待办统计卡片悬停效果 */
     .alert-metric-card:hover {
-      border-color: #00a4aa !important;
+      border-color: #00A6AB !important;
       background: #f0fafb !important;
       box-shadow: 0 4px 12px rgba(0, 164, 170, 0.15);
       transform: translateY(-4px);
@@ -1224,18 +1224,18 @@
 #ledgerView .app { display: flex; min-height: 100vh; }
 #ledgerView .side { width: 132px; flex: none; background: #fff; border-right: 1px solid #eef0f2; padding: 16px 0; }
 #ledgerView .brand { display: flex; align-items: center; gap: 7px; padding: 0 16px 20px; }
-#ledgerView .brand .mark { width: 22px; height: 22px; border-radius: 50%; background: #17a398; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
-#ledgerView .brand .txt { font-size: 14px; font-weight: 600; color: #17a398; letter-spacing: -0.2px; }
+#ledgerView .brand .mark { width: 22px; height: 22px; border-radius: 50%; background: #00A6AB; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+#ledgerView .brand .txt { font-size: 14px; font-weight: 600; color: #00A6AB; letter-spacing: -0.2px; }
 #ledgerView .nav-item { display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 16px; color: #6b7280; font-size: 13px; cursor: pointer; }
 #ledgerView .nav-item .ico { width: 15px; height: 15px; border: 1.5px solid #b6bdc6; border-radius: 3px; flex: none; }
-#ledgerView .nav-item.on { background: #eaf7f6; color: #17a398; border-left: 3px solid #17a398; padding-left: 13px; }
-#ledgerView .nav-item.on .ico { border-color: #17a398; }
+#ledgerView .nav-item.on { background: #E5F6F6; color: #00A6AB; border-left: 3px solid #00A6AB; padding-left: 13px; }
+#ledgerView .nav-item.on .ico { border-color: #00A6AB; }
 #ledgerView .nav-item .arw { margin-left: auto; font-size: 10px; color: #b6bdc6; }
 #ledgerView .subnav { background: #fbfcfd; padding: 2px 0 8px; }
 #ledgerView .subnav-l1 { height: 28px; padding-left: 34px; display: flex; align-items: center; font-size: 12px; color: #8b929a; }
 #ledgerView .subnav-l2 { height: 28px; padding-left: 48px; display: flex; align-items: center; font-size: 12px; color: #6b7280; cursor: pointer; }
-#ledgerView .subnav-l2:hover { color: #17a398; }
-#ledgerView .subnav-l2.on { color: #17a398; background: #eaf7f6; font-weight: 500; }
+#ledgerView .subnav-l2:hover { color: #00A6AB; }
+#ledgerView .subnav-l2.on { color: #00A6AB; background: #E5F6F6; font-weight: 500; }
 #ledgerView .main { flex: 1; min-width: 0; }
 #ledgerView .topbar { height: 52px; background: #fff; border-bottom: 1px solid #eef0f2; display: flex; align-items: center; padding: 0 22px; }
 #ledgerView .topbar .menu { width: 18px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; margin-right: 18px; }
@@ -1257,44 +1257,55 @@
 #ledgerView .toolbar { padding: 12px 16px 14px; margin-bottom: 14px; }
 #ledgerView .actions { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 #ledgerView .btn { height: 30px; padding: 0 13px; border-radius: 4px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-#ledgerView .btn-p { background: #17a398; color: #fff; }
-#ledgerView .btn-g { background: #fff; color: #17a398; border: 1px solid #17a398; }
+#ledgerView .btn-p { background: #35B9BD; color: #fff; }
+#ledgerView .btn-g { background: #fff; color: #00A6AB; border: 1px solid #35B9BD; }
 #ledgerView .search { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 #ledgerView .search .box { width: 190px; height: 30px; border: 1px solid #e2e5e9; border-radius: 4px; display: flex; align-items: center; padding: 0 10px; color: #9aa0a8; font-size: 12px; }
 #ledgerView .search .ic { width: 30px; height: 30px; border: 1px solid #e2e5e9; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #9aa0a8; cursor: pointer; }
-#ledgerView .search .ic:hover { color: #17a398; border-color: #b9e4df; background: #f6fcfa; }
+#ledgerView .search .ic:hover { color: #00A6AB; border-color: #B2E5E6; background: #F0FAFA; }
 #ledgerView .search .ic svg { display: block; }
 #ledgerView .modtabs { display: flex; flex-direction: column; gap: 0; margin-bottom: 10px; }
 #ledgerView .tabs-l1 { display: flex; align-items: center; gap: 22px; border-bottom: 1px solid #e8ebef; }
 #ledgerView .tab-l1 { padding: 0 2px 11px; font-size: 14px; color: #6b7280; cursor: pointer; position: relative; }
-#ledgerView .tab-l1.on { color: #0e8b81; font-weight: 600; }
-#ledgerView .tab-l1.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #17a398; border-radius: 2px; }
+#ledgerView .tab-l1.on { color: #007F84; font-weight: 600; }
+#ledgerView .tab-l1.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #00A6AB; border-radius: 2px; }
 #ledgerView .tabs-l1 .l1-right { margin-left: auto; font-size: 11px; color: #a8aeb5; }
-#ledgerView .tabs-l2 { display: flex; align-items: center; gap: 6px; padding-top: 11px; }
-#ledgerView .tab-l2 { padding: 5px 14px; border-radius: 14px; font-size: 12px; color: #6b7280; background: #fff; border: 1px solid #e2e5e9; cursor: pointer; }
-#ledgerView .tab-l2.on { background: #17a398; color: #fff; border-color: #17a398; }
-#ledgerView .tab-l2.add { color: #17a398; border: 1px dashed #b9e4df; background: #fff; }
-#ledgerView .view-select { height: 30px; min-width: 168px; margin-left: auto; padding: 0 10px; border: 1px solid #dfe3e8; border-radius: 4px; background: #fff; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }
-#ledgerView .view-select .vs-lab { color: #9aa0a8; }
-#ledgerView .view-select .vs-val { color: #4b5563; }
-#ledgerView .view-select .vs-caret { margin-left: auto; color: #b6bdc6; font-size: 10px; }
-#ledgerView .filters { display: flex; align-items: center; gap: 8px; margin-bottom: 0; flex-wrap: wrap; font-size: 12px; }
-#ledgerView .type-chip { padding: 5px 16px; border: 1px solid #e2e5e9; border-radius: 4px; background: #fff; color: #6b7280; cursor: pointer; }
-#ledgerView .type-chip:hover { color: #17a398; border-color: #b9e4df; }
-#ledgerView .type-chip.on { color: #0e8b81; border-color: #17a398; background: #f6fcfa; }
+#ledgerView .tabs-l2 { display: flex; align-items: center; gap: 8px; }
+#ledgerView .tab-l2 { height: 30px; padding: 0 14px; border: 1px solid #E3E6EA; border-radius: 4px; background: #F7F8FA; color: #4B5563; font-family: inherit; font-size: 12px; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+#ledgerView .tab-l2.on { background: #E5F6F6; color: #007F84; border-color: transparent; }
+#ledgerView .tab-l2.add { color: #4B5563; border: 1px solid #DDE2E7; background: #fff; }
+#ledgerView .ledger-filter-panel { padding: 10px 14px 12px; margin-bottom: 10px; }
+#ledgerView .scope-row { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #EEF0F2; }
+#ledgerView .view-select { height: 30px; min-width: 168px; margin-left: auto; padding: 0 10px; border: 1px solid #DDE2E7; border-radius: 4px; background: #fff; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }
+#ledgerView .view-select .vs-lab { color: #9aa0a8; white-space: nowrap; }
+#ledgerView .view-select .vs-select { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #4B5563; font-family: inherit; font-size: 12px; font-weight: 400; appearance: none; -webkit-appearance: none; cursor: pointer; }
+#ledgerView .view-select .vs-caret { color: #b6bdc6; font-size: 10px; }
+#ledgerView .filter-row { display: flex; align-items: center; gap: 10px; padding-top: 10px; flex-wrap: wrap; }
+#ledgerView .type-label { font-size: 12px; color: #1F2329; font-weight: 400; white-space: nowrap; }
+#ledgerView .type-select { height: 28px; min-width: 96px; padding: 0 8px; border: 1px solid #DDE2E7; border-radius: 4px; background: #fff; color: #1F2329; font-family: inherit; font-size: 12px; font-weight: 400; cursor: pointer; outline: none; }
 #ledgerView .sums[data-filter="sale"] .sum-cols, #ledgerView .sums[data-filter="purchase"] .sum-cols { grid-template-columns: 1fr; }
 #ledgerView .sums[data-filter="sale"] .sum-col[data-type="purchase"], #ledgerView .sums[data-filter="purchase"] .sum-col[data-type="sale"] { display: none; }
 #ledgerView .sums[data-filter="purchase"] .sum-col[data-type="purchase"] { border-left: none; padding-left: 0; }
 #ledgerView .sums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+#ledgerView .sums[hidden] { display: none; }
+#ledgerView .ts-summary { border: 1px solid #E3EDED; border-radius: 6px; padding: 12px 16px; background: #fff; margin-bottom: 14px; overflow-x: auto; }
+#ledgerView .ts-summary-line { display: flex; align-items: baseline; gap: 10px 22px; min-width: max-content; }
+#ledgerView .ts-summary-title { font-size: 13px; font-weight: 400; color: #1F2329; white-space: nowrap; }
+#ledgerView .ts-toggle { margin-left: auto; color: #00A6AB; cursor: pointer; font-size: 12px; white-space: nowrap; }
+#ledgerView .ts-toggle:hover { text-decoration: underline; }
+#ledgerView .ts-summary-grid { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 10px 22px; }
+#ledgerView .ts-kv { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+#ledgerView .ts-kv i { font-style: normal; font-size: 11px; color: #8A9A9A; }
+#ledgerView .ts-kv b { font-size: 14px; font-weight: 700; color: #1F2329; font-variant-numeric: tabular-nums; }
 #ledgerView .sum-card { padding: 15px 16px 14px; min-height: 158px; }
 #ledgerView .sum-lab { font-size: 12px; color: #4b5563; font-weight: 500; margin-bottom: 13px; }
 #ledgerView .sum-cols { display: grid; grid-template-columns: 1fr 1fr; }
 #ledgerView .sum-col { padding-right: 12px; min-width: 0; }
 #ledgerView .sum-col + .sum-col { padding-left: 16px; padding-right: 0; border-left: 1px solid #eef0f2; }
 #ledgerView .col-hd { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #8b929a; white-space: nowrap; }
-#ledgerView .col-hd .cnt { color: #17a398; font-weight: 600; font-size: 11px; margin-left: auto; }
+#ledgerView .col-hd .cnt { color: #00A6AB; font-weight: 600; font-size: 11px; margin-left: auto; }
 #ledgerView .big-amt { font-size: 21px; font-weight: 700; color: #222; margin-top: 7px; font-variant-numeric: tabular-nums; letter-spacing: -0.6px; white-space: nowrap; }
-#ledgerView .big-rate { font-size: 31px; font-weight: 700; color: #17a398; margin-top: 5px; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+#ledgerView .big-rate { font-size: 31px; font-weight: 700; color: #00A6AB; margin-top: 5px; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
 #ledgerView .mini { font-size: 11px; color: #9aa0a8; margin-top: 3px; white-space: nowrap; line-height: 1.7; }
 #ledgerView .mini b { color: #4b5563; font-weight: 500; font-variant-numeric: tabular-nums; }
 #ledgerView .mini.strong { color: #111827; font-weight: 700; }
@@ -1302,20 +1313,21 @@
 #ledgerView .mini.muted { color: #9aa0a8; font-weight: 400; }
 #ledgerView .mini.muted b { color: #9aa0a8; font-weight: 400; font-variant-numeric: tabular-nums; }
 #ledgerView .sum-foot { font-size: 11px; color: #a8aeb5; margin-top: 13px; padding-top: 9px; border-top: 1px solid #f0f2f5; }
-#ledgerView .sum-foot em { color: #17a398; font-style: normal; }
-#ledgerView .quickfilter { display: flex; align-items: center; gap: 18px; padding: 9px 14px; margin-bottom: 10px; font-size: 12px; flex-wrap: wrap; }
+#ledgerView .sum-foot em { color: #00A6AB; font-style: normal; }
+#ledgerView .quickfilter { display: flex; align-items: center; gap: 8px; font-size: 12px; flex-wrap: wrap; }
 #ledgerView .qf-label { color: #9aa0a8; }
-#ledgerView .qf-item { display: inline-flex; align-items: center; gap: 5px; color: #6b7280; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
-#ledgerView .qf-item:hover { color: #17a398; }
-#ledgerView .qf-item.picked { color: #0e8b81; background: #eaf7f6; }
-#ledgerView .qf-item b { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-#ledgerView .qf-item.all b { color: #17a398; }
+#ledgerView .qf-item { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border: 1px solid transparent; border-radius: 14px; background: #F5F7F8; color: #4B5563; cursor: pointer; white-space: nowrap; }
+#ledgerView .qf-item:hover { color: #007F84; }
+#ledgerView .qf-item.picked { color: #007F84; background: #E5F6F6; border-color: transparent; }
+#ledgerView .qf-item b { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#ledgerView .qf-item.all b { color: #007F84; }
 #ledgerView .qf-item.warn b { color: #c0392b; }
 #ledgerView .qf-item.due b { color: #c47a1a; }
 #ledgerView .qf-item.plan b { color: #c47a1a; }
 #ledgerView .qf-item.over b { color: #c0392b; }
-#ledgerView .qf-sep { width: 1px; height: 13px; background: #e8ebef; }
-#ledgerView .filter-tip { font-size: 11px; color: #17a398; margin: 0 0 10px; }
+#ledgerView .qf-item.picked b { color: #007F84; }
+#ledgerView .qf-sep { display: none; }
+#ledgerView .filter-tip { font-size: 11px; color: #00A6AB; margin: 0 0 10px; }
 #ledgerView .tbl-wrap { overflow-x: auto; position: relative; }
 #ledgerView table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 1360px; }
 #ledgerView thead th { background: #fafbfc; color: #8b929a; font-size: 12px; font-weight: 400; text-align: left; padding: 10px 12px; border-bottom: 1px solid #eef0f2; white-space: nowrap; }
@@ -1328,7 +1340,7 @@
 #ledgerView .ledger-table thead th:nth-child(9), #ledgerView .ledger-table tbody tr:not(.drill) td:nth-child(9) { position: sticky; right: 0; z-index: 3; width: 95px; min-width: 95px;
     box-shadow: -2px 0 4px -2px rgba(0,0,0,.08); }
 #ledgerView .ledger-table thead th:nth-child(1), #ledgerView .ledger-table thead th:nth-child(9) { z-index: 5; background: #fafbfc; }
-#ledgerView .cname { font-weight: 500; color: #17a398; }
+#ledgerView .cname { font-weight: 500; color: #00A6AB; }
 #ledgerView .cno-line { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 2px; }
 #ledgerView .cno { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #a8aeb5; }
 #ledgerView .approval-tag { flex: 0 0 auto; display: inline-block; font-size: 10px; line-height: 14px; padding: 0 5px; border-radius: 3px; white-space: nowrap; }
@@ -1347,7 +1359,7 @@
 #ledgerView .prog-head .pct { font-weight: 600; }
 #ledgerView .prog { height: 6px; background: #eef1f5; border-radius: 4px; overflow: hidden; }
 #ledgerView .prog i { display: block; height: 100%; border-radius: 4px; }
-#ledgerView .p-teal i { background: #17a398; }
+#ledgerView .p-teal i { background: #00A6AB; }
 #ledgerView .p-green i { background: #1d9e75; }
 #ledgerView .p-red i { background: #c0392b; }
 #ledgerView .p-gray i { background: #c9ced6; }
@@ -1365,7 +1377,7 @@
 #ledgerView .warns { display: flex; flex-direction: column; gap: 5px; min-width: 200px; }
 #ledgerView .warn-item { display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 7px; border-radius: 4px; line-height: 1.4; }
 #ledgerView .warn-item .txt { flex: 1; }
-#ledgerView .warn-item .cancel { color: #17a398; cursor: pointer; font-size: 11px; white-space: nowrap; border-left: 1px solid rgba(0,0,0,.08); padding-left: 6px; }
+#ledgerView .warn-item .cancel { color: #00A6AB; cursor: pointer; font-size: 11px; white-space: nowrap; border-left: 1px solid rgba(0,0,0,.08); padding-left: 6px; }
 #ledgerView .warn-item .cancel:hover { text-decoration: underline; }
 #ledgerView .w-red { background: #fdecec; color: #b42318; }
 #ledgerView .w-orange { background: #fff4e5; color: #b54708; }
@@ -1374,8 +1386,8 @@
 #ledgerView .warn-item.ignored .txt { text-decoration: line-through; }
 #ledgerView .warn-item.ignored .cancel { color: #8b929a; }
 #ledgerView .no-warn { color: #1d9e75; font-size: 12px; }
-#ledgerView .ops { color: #17a398; cursor: pointer; font-size: 12px; white-space: nowrap; }
-#ledgerView .drill td { background: #fafcfb; padding: 0; }
+#ledgerView .ops { color: #00A6AB; cursor: pointer; font-size: 12px; white-space: nowrap; }
+#ledgerView .drill td { background: #fff; padding: 0; }
 #ledgerView .drill-in { padding: 12px 18px 16px; }
 #ledgerView .drill-in h4 { margin: 0 0 9px; font-size: 12px; color: #222; font-weight: normal; }
 #ledgerView .dgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: stretch; max-width: 100%; }
@@ -1397,6 +1409,49 @@
 #ledgerView .legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
 #ledgerView footer { margin-top: 14px; font-size: 11px; color: #a8aeb5; }
   
+
+
+/* ===== 合同台账展开详情：ContractHub 风格（主色 #00A6AB，无基础信息／无新建） ===== */
+#ledgerView .drill td { background: #fff; padding: 0; }
+#ledgerView .ld-stage { padding: 12px 16px 14px; background: #fff; border-left: 3px solid #00A6AB; }
+#ledgerView .ld-tabbar { display: flex; align-items: center; gap: 6px; height: 32px; margin-bottom: 10px; flex-wrap: wrap; }
+#ledgerView .ld-tab { height: 28px; padding: 0 14px; border-radius: 14px; background: #fff; border: 1px solid #E3EDED; color: #646A73; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+#ledgerView .ld-tab:hover { color: #00A6AB; border-color: #B2E5E6; }
+#ledgerView .ld-tab.on { background: #E5F6F6; color: #007F84; border-color: #B2E5E6; font-weight: 600; }
+#ledgerView .ld-cnt { font-style: normal; min-width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 8px; background: #E5F6F6; color: #007F84; font-size: 10px; font-weight: 600; padding: 0 4px; }
+#ledgerView .ld-tab.on .ld-cnt { background: #fff; color: #007F84; }
+#ledgerView .ld-panel { background: #fff; border: 1px solid #E3EDED; border-radius: 6px; padding: 14px 16px; }
+#ledgerView .ld-panel[hidden] { display: none; }
+#ledgerView .ld-panel-hd { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; font-size: 12px; color: #1F2329; }
+#ledgerView .ld-panel-hd b { font-weight: 600; }
+#ledgerView .ld-back { margin-left: auto; color: #00A6AB; cursor: pointer; font-size: 12px; white-space: nowrap; }
+#ledgerView .ld-more-top { margin-left: auto; color: #00A6AB; cursor: pointer; font-size: 12px; white-space: nowrap; }
+#ledgerView .ld-more-top:hover { text-decoration: underline; }
+#ledgerView .ld-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#ledgerView .ld-card { border: 1px solid #E3EDED; border-radius: 6px; padding: 12px 14px 10px; min-height: 118px; background: #fff; }
+#ledgerView .ld-card-hd { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #1F2329; font-weight: 500; }
+#ledgerView .ld-card-ico { width: 18px; height: 18px; border-radius: 3px; background: #E5F6F6; color: #00A6AB; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+#ledgerView .ld-card-amt { margin-top: 12px; font-size: 19px; font-weight: 600; color: #00A6AB; font-variant-numeric: tabular-nums; letter-spacing: -.4px; }
+#ledgerView .ld-card-lab { margin-top: 2px; font-size: 11px; color: #646A73; }
+#ledgerView .ld-card-sub { margin-top: 9px; font-size: 11px; color: #1F2329; line-height: 1.5; min-height: 16px; }
+#ledgerView .ld-card-ft { margin-top: 9px; padding-top: 8px; border-top: 1px solid #EFF3F2; font-size: 11px; display: flex; align-items: flex-start; flex-wrap: wrap; gap: 2px 8px; }
+#ledgerView .ld-link { color: #00A6AB; cursor: pointer; white-space: nowrap; }
+#ledgerView .ld-anno { color: #8A9A9A; font-size: 10px; font-style: normal; line-height: 16px; }
+#ledgerView .ld-anno i { display: inline-block; width: 13px; height: 13px; line-height: 11px; border-radius: 50%; border: 1px solid #00A6AB; background: #E5F6F6; color: #007F84; font-style: normal; font-size: 9px; text-align: center; margin-right: 3px; vertical-align: 0; }
+#ledgerView .ld-table-wrap { overflow-x: auto; }
+#ledgerView .ld-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+#ledgerView .ld-table th { background: #F3F8F8; color: #6B7E7E; font-size: 11px; font-weight: 500; text-align: left; padding: 8px 9px; white-space: nowrap; border-bottom: 1px solid #E3EDED; }
+#ledgerView .ld-table td { color: #1F2329; font-size: 11.5px; padding: 8px 9px; border-bottom: 1px solid #EFF3F2; white-space: nowrap; line-height: 1.5; }
+#ledgerView .ld-table tr:last-child td { border-bottom: 0; }
+#ledgerView .ld-table td.amt-cell { color: #00A6AB; font-variant-numeric: tabular-nums; font-weight: 500; }
+#ledgerView .ld-table td.link-cell, #ledgerView .ld-table .link-cell { color: #1F2329; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+#ledgerView .ld-table .link-cell:hover { color: #00A6AB; }
+#ledgerView .ld-tag { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #F3F6F6; color: #1F2329; font-size: 10.5px; }
+#ledgerView .ld-tag.warn { background: #FFF4E3; color: #1F2329; }
+#ledgerView .ld-empty { text-align: center; color: #8A9A9A; padding: 22px 0 !important; }
+#ledgerView .ld-more { margin-top: 10px; font-size: 11.5px; color: #00A6AB; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+#ledgerView .ld-more:hover { text-decoration: underline; }
+@media (max-width: 1100px) { #ledgerView .ld-cards { grid-template-columns: 1fr; } }
 
 @media print { #ledgerView { background: #fff; } #ledgerView .wrap { padding: 0; } #ledgerView .card { break-inside: avoid; } #ledgerView .drill { display: none !important; } }
 </style>
@@ -1620,25 +1675,10 @@
             <div class="ic" title="刷新"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7.5A5.5 5.5 0 1 0 12 12"/><path d="M13.5 3.5v4h-4"/></svg></div>
           </div>
         </div>
-
-        <div class="modtabs">
-          <div class="tabs-l2">
-            <span class="tab-l2 on">所有合同</span>
-            <span class="tab-l2">我的合同</span>
-            <span class="tab-l2">本部门合同</span>
-            <span class="tab-l2 add">＋ 新建视图</span>
-            <div class="view-select"><span class="vs-lab">视图</span><span class="vs-val">所有合同</span><span class="vs-caret">▾</span></div>
-          </div>
-        </div>
-
-        <div class="filters">
-          <span class="type-chip on" data-type="all" onclick="ledgerFilterType(this)">全部</span>
-          <span class="type-chip" data-type="sale" onclick="ledgerFilterType(this)">销售合同</span>
-          <span class="type-chip" data-type="purchase" onclick="ledgerFilterType(this)">采购合同</span>
-        </div>
       </div>
 
-      <div class="sums" id="sums">
+      <div class="ts-summary"><div class="ts-summary-line"><span class="ts-summary-title">合同概览</span><div class="ts-summary-grid"><span class="ts-kv"><i>销售合同</i><b>¥1000</b></span><span class="ts-kv"><i>采购合同</i><b>¥1000</b></span><span class="ts-kv"><i>回款率</i><b>80%</b></span><span class="ts-kv"><i>付款率</i><b>60%</b></span><span class="ts-kv"><i>开票率</i><b>40%</b></span><span class="ts-kv"><i>收票率</i><b>20%</b></span></div><span class="ts-toggle" data-tsstate="collapsed">展开全部 ›</span></div></div>
+        <div class="sums" id="sums" hidden>
         <div class="card sum-card">
           <div class="sum-lab">合同金额</div>
           <div class="sum-cols">
@@ -1691,14 +1731,37 @@
         </div>
       </div>
 
-      <div class="card quickfilter">
-        <span class="qf-label">列表筛选</span>
-        <span class="qf-item all" onclick="ledgerFilterQuick(this,'全部合同')">全部合同 <b>8</b></span>
-        <span class="qf-sep"></span>
-        <span class="qf-item warn" onclick="ledgerFilterQuick(this,'待处理')">待处理 <b>5</b></span>
-        <span class="qf-item due" onclick="ledgerFilterQuick(this,'合同临期/到期')">合同临期/到期 <b>4</b></span>
-        <span class="qf-item plan" onclick="ledgerFilterQuick(this,'计划临期/逾期')">计划临期/逾期 <b>3</b></span>
-        <span class="qf-item over" onclick="ledgerFilterQuick(this,'金额超额')">金额超额 <b>2</b></span>
+      <div class="card ledger-filter-panel">
+        <div class="scope-row">
+          <button type="button" class="tab-l2 on">所有合同</button>
+          <button type="button" class="tab-l2">我的合同</button>
+          <button type="button" class="tab-l2">本部门合同</button>
+          <button type="button" class="tab-l2 add">＋ 新建视图</button>
+          <div class="view-select">
+            <span class="vs-lab">视图</span>
+            <select id="ledgerViewSelect" class="vs-select" onchange="ledgerViewFilter(this)" aria-label="当前视图">
+              <option value="all">所有合同</option>
+              <option value="mine">我的合同</option>
+              <option value="department">本部门合同</option>
+            </select>
+            <span class="vs-caret">▾</span>
+          </div>
+        </div>
+        <div class="filter-row">
+          <label class="type-label" for="ledgerTypeSelect">合同类型：</label>
+          <select id="ledgerTypeSelect" class="type-select" onchange="ledgerFilterType(this)">
+            <option value="all">全部</option>
+            <option value="sale">销售合同</option>
+            <option value="purchase">采购合同</option>
+          </select>
+          <div class="quickfilter">
+            <span class="qf-item all picked" onclick="ledgerFilterQuick(this,'全部合同')">全部合同 <b>8</b></span>
+            <span class="qf-item warn" onclick="ledgerFilterQuick(this,'待处理')">待处理 <b>5</b></span>
+            <span class="qf-item due" onclick="ledgerFilterQuick(this,'合同临期/到期')">合同临期/到期 <b>4</b></span>
+            <span class="qf-item plan" onclick="ledgerFilterQuick(this,'计划临期/逾期')">计划临期/逾期 <b>3</b></span>
+            <span class="qf-item over" onclick="ledgerFilterQuick(this,'金额超额')">金额超额 <b>2</b></span>
+          </div>
+        </div>
       </div>
       <div id="filterTip" class="filter-tip" style="display:none"></div>
 
@@ -1724,103 +1787,79 @@
                 <td><div class="cname">2026年度技术服务合同</div><div class="cno-line"><span class="cno" title="Con-202611-0001">Con-202611-0001</span></div><div class="meta">销售合同　负责人：小一</div></td>
                 <td><div class="customer">华东科技</div></td>
                 <td><div class="amt">¥500,000</div><div class="amt-small">履行中</div></td>
-                <td><div class="prog-box"><div class="prog-head"><span>已回款 <b>¥300,000</b></span><span class="pct" style="color:#17a398">60%</span></div><div class="prog p-teal"><i style="width:60%"></i></div><div class="prog-foot">待回款 ¥200,000</div></div></td>
-                <td><div class="prog-box"><div class="prog-head"><span>已开票 <b>¥300,000</b></span><span class="pct" style="color:#17a398">60%</span></div><div class="prog p-teal"><i style="width:60%"></i></div><div class="prog-foot">待开票 ¥200,000</div><div class="invoice-pending-tip">审批中 <b>¥50,000</b> (不计入待开票)</div></div></td>
+                <td><div class="prog-box"><div class="prog-head"><span>已回款 <b>¥300,000</b></span><span class="pct" style="color:#00A6AB">60%</span></div><div class="prog p-teal"><i style="width:60%"></i></div><div class="prog-foot">待回款 ¥200,000</div></div></td>
+                <td><div class="prog-box"><div class="prog-head"><span>已开票 <b>¥300,000</b></span><span class="pct" style="color:#00A6AB">60%</span></div><div class="prog p-teal"><i style="width:60%"></i></div><div class="prog-foot">待开票 ¥200,000</div><div class="invoice-pending-tip">审批中 <b>¥50,000</b> (不计入待开票)</div></div></td>
                 <td><div class="minor">2026-01-01</div></td>
                 <td><div class="minor">2027-06-30</div><div class="sub">距到期 205 天</div></td>
                 <td><div class="plan-line" style="color:#a8aeb5">暂无收付款计划</div></td>
                 <td><span class="ops" onclick="ledgerToggleDrill(this)">展开 ▾</span></td>
               </tr>
-              <tr class="drill" style="display:none"><td colspan="9"><div class="drill-in"><div class="dgrid">
-  <div class="dbox"><h5>合同收付款计划</h5><div class="dbox-empty" style="display:flex;align-items:center;justify-content:center;min-height:80px;flex-direction:column;gap:6px;color:#a8aeb5;font-size:12px;text-align:center"><div style="font-size:22px;line-height:1">◌</div><div>该合同暂无收付款计划</div><div style="font-size:11px">无计划不触发计划到期／逾期预警</div></div></div>
-  <div class="dbox"><h5>收付款记录</h5><table><thead><tr><th>记录名称</th><th>类型</th><th>金额</th><th>交易时间</th><th>关联计划</th></tr></thead><tbody><tr><td>首期技术服务费</td><td>回款</td><td>¥300,000</td><td>2026-03-18</td><td>—</td></tr></tbody></table></div>
-  <div class="dbox"><h5>发票记录</h5><table><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>发票金额</th><th>审批状态</th></tr></thead><tbody><tr><td>技术服务费发票</td><td>销项</td><td>专票</td><td>¥300,000</td><td><span style="color:#1d9e75">已通过</span></td></tr><tr><td>技术服务费补开发票</td><td>销项</td><td>普票</td><td>¥50,000</td><td><span style="color:#c47a1a">审批中</span></td></tr></tbody></table></div>
-</div></div></td></tr>
+              <tr class="drill" style="display:none"><td colspan="9"><div class="ld-stage" data-ctype="sale" data-contract="Con-202611-0001"><div class="ld-tabbar"><span class="ld-tab on" data-dtab="overview">概览</span><span class="ld-tab" data-dtab="plan">收付款计划 <i class="ld-cnt">0</i></span><span class="ld-tab" data-dtab="record">收付款记录 <i class="ld-cnt">1</i></span><span class="ld-tab" data-dtab="invoice">发票记录 <i class="ld-cnt">2</i></span></div><div class="ld-panel" data-dpanel="overview"><div class="ld-cards"><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">计</span>收付款计划<span class="ld-cnt">0</span></div><div class="ld-card-amt">暂无计划</div><div class="ld-card-lab">计划待回款金额</div><div class="ld-card-sub">暂无收付款计划</div><div class="ld-card-ft"><span class="ld-link" data-gotab="plan">查看明细 ›</span><span class="ld-anno"><i>①</i>销售＝待回款；采购＝待付款</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">录</span>收付款记录<span class="ld-cnt">1</span></div><div class="ld-card-amt">¥300,000</div><div class="ld-card-lab">已回款合计</div><div class="ld-card-sub">1 笔 · 最近 03-18</div><div class="ld-card-ft"><span class="ld-link" data-gotab="record">查看明细 ›</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">票</span>发票记录<span class="ld-cnt">2</span></div><div class="ld-card-amt">¥350,000</div><div class="ld-card-lab">已开票金额</div><div class="ld-card-sub">2 张 · 审批中 1 张</div><div class="ld-card-ft"><span class="ld-link" data-gotab="invoice">查看明细 ›</span></div></div></div></div><div class="ld-panel" data-dpanel="plan" hidden><div class="ld-panel-hd"><b>收付款计划</b><span class="ld-anno"><i>①</i>计划状态只使用未完成／部分完成／已完成</span><span class="ld-more-top" data-viewall="plan" data-contract="Con-202611-0001">查看全部 0 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>计划名称</th><th>计划类型</th><th>计划金额</th><th>计划完成时间</th><th>计划状态</th><th>负责人</th></tr></thead><tbody><tr><td class="ld-empty" colspan="6">暂无数据</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="record" hidden><div class="ld-panel-hd"><b>收付款记录</b><span class="ld-anno"><i>②</i>清单重复的「交易金额」按交易日期展示</span><span class="ld-more-top" data-viewall="record" data-contract="Con-202611-0001">查看全部 1 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>记录名称</th><th>类型</th><th>交易金额</th><th>交易日期</th><th>关联计划</th><th>关联发票</th><th>创建人</th></tr></thead><tbody><tr><td>首期技术服务费</td><td>回款</td><td class="amt-cell">¥300,000</td><td>2026-03-18</td><td>—</td><td><span class="link-cell">技术服务费发票</span></td><td>小一</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="invoice" hidden><div class="ld-panel-hd"><b>发票记录</b><span class="ld-anno"><i>③</i>审批中不计入已开票／已收票</span><span class="ld-more-top" data-viewall="invoice" data-contract="Con-202611-0001">查看全部 2 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>税率</th><th>开票日期</th><th>关联记录</th><th>创建人</th><th>审批状态</th></tr></thead><tbody><tr><td>技术服务费发票</td><td>销项</td><td>专票</td><td>6%</td><td>2026-03-20</td><td><span class="link-cell">首期技术服务费</span></td><td>小一</td><td><span class="ld-tag">已通过</span></td></tr><tr><td>技术服务费补开发票</td><td>销项</td><td>普票</td><td>6%</td><td>2026-05-12</td><td><span class="link-cell">首期技术服务费</span></td><td>小一</td><td><span class="ld-tag warn">审批中</span></td></tr></tbody></table></div></div></div></td></tr>
 
               <tr>
                 <td><div class="cname">智慧校园设备采购合同</div><div class="cno-line"><span class="cno" title="Con-202611-0002">Con-202611-0002</span><span class="approval-tag tag-pending" title="审核中：创建审批（历史合同补审），提交人 小一 · 2026-12-08，本次未修改金额，当前按已生效数据 ¥1,200,000 统计">审核中</span></div><div class="meta">销售合同　负责人：小一</div></td>
                 <td><div class="customer">北方教育集团</div></td>
                 <td><div class="amt">¥1,200,000</div><div class="amt-small">履行完毕</div></td>
                 <td><div class="prog-box"><div class="prog-head"><span>已回款 <b>¥1,350,000</b></span><span class="pct" style="color:#c0392b">100%</span></div><div class="prog p-red"><i style="width:100%"></i></div><div class="prog-foot"><span class="over">已超 ¥150,000</span></div></div></td>
-                <td><div class="prog-box"><div class="prog-head"><span>已开票 <b>¥800,000</b></span><span class="pct" style="color:#17a398">67%</span></div><div class="prog p-teal"><i style="width:67%"></i></div><div class="prog-foot">待开票 ¥400,000</div></div></td>
+                <td><div class="prog-box"><div class="prog-head"><span>已开票 <b>¥800,000</b></span><span class="pct" style="color:#00A6AB">67%</span></div><div class="prog p-teal"><i style="width:67%"></i></div><div class="prog-foot">待开票 ¥400,000</div></div></td>
                 <td><div class="minor">2026-09-01</div></td>
                 <td><div class="minor danger">2026-11-30</div><div class="sub" style="color:#c0392b">已到期 7 天</div></td>
                 <td><div class="plan-line">全部期次已完成<div class="sub">无未完成计划</div></div></td>
                 <td><span class="ops" onclick="ledgerToggleDrill(this)">展开 ▾</span></td>
               </tr>
-              <tr class="drill" style="display:none"><td colspan="9"><div class="drill-in"><div class="dgrid">
-  <div class="dbox"><h5>合同收付款计划</h5><table><thead><tr><th>计划名称</th><th>类型</th><th>金额</th><th>计划完成日期</th><th>状态</th></tr></thead><tbody><tr><td>第1期</td><td>回款</td><td>¥600,000</td><td>2026-09-30</td><td>已完成</td></tr><tr><td>第2期</td><td>回款</td><td>¥750,000</td><td>2026-11-25</td><td>已完成（超额 ¥150,000）</td></tr></tbody></table></div>
-  <div class="dbox"><h5>收付款记录</h5><table><thead><tr><th>记录名称</th><th>类型</th><th>金额</th><th>交易时间</th><th>关联计划</th></tr></thead><tbody><tr><td>第1期设备款</td><td>回款</td><td>¥600,000</td><td>2026-09-28</td><td>第1期</td></tr><tr><td>第2期设备款</td><td>回款</td><td>¥750,000</td><td>2026-11-22</td><td>第2期</td></tr></tbody></table></div>
-  <div class="dbox"><h5>发票记录</h5><table><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>发票金额</th><th>审批状态</th></tr></thead><tbody><tr><td>智慧校园设备发票</td><td>销项</td><td>专票</td><td>¥800,000</td><td><span style="color:#1d9e75">已通过</span></td></tr></tbody></table></div>
-</div></div></td></tr>
+              <tr class="drill" style="display:none"><td colspan="9"><div class="ld-stage" data-ctype="sale" data-contract="Con-202611-0002"><div class="ld-tabbar"><span class="ld-tab on" data-dtab="overview">概览</span><span class="ld-tab" data-dtab="plan">收付款计划 <i class="ld-cnt">2</i></span><span class="ld-tab" data-dtab="record">收付款记录 <i class="ld-cnt">4</i></span><span class="ld-tab" data-dtab="invoice">发票记录 <i class="ld-cnt">4</i></span></div><div class="ld-panel" data-dpanel="overview"><div class="ld-cards"><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">计</span>收付款计划<span class="ld-cnt">2</span></div><div class="ld-card-amt">¥0</div><div class="ld-card-lab">计划待回款金额</div><div class="ld-card-sub">全部计划已完成</div><div class="ld-card-ft"><span class="ld-link" data-gotab="plan">查看明细 ›</span><span class="ld-anno"><i>①</i>销售＝待回款；采购＝待付款</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">录</span>收付款记录<span class="ld-cnt">4</span></div><div class="ld-card-amt">¥1,450,000</div><div class="ld-card-lab">已回款合计</div><div class="ld-card-sub">4 笔 · 最近 12-01</div><div class="ld-card-ft"><span class="ld-link" data-gotab="record">查看明细 ›</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">票</span>发票记录<span class="ld-cnt">4</span></div><div class="ld-card-amt">¥800,000</div><div class="ld-card-lab">已开票金额</div><div class="ld-card-sub">4 张 · 审批中 1 张</div><div class="ld-card-ft"><span class="ld-link" data-gotab="invoice">查看明细 ›</span></div></div></div></div><div class="ld-panel" data-dpanel="plan" hidden><div class="ld-panel-hd"><b>收付款计划</b><span class="ld-anno"><i>①</i>计划状态只使用未完成／部分完成／已完成</span><span class="ld-more-top" data-viewall="plan" data-contract="Con-202611-0002">查看全部 2 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>计划名称</th><th>计划类型</th><th>计划金额</th><th>计划完成时间</th><th>计划状态</th><th>负责人</th></tr></thead><tbody><tr><td>第1期</td><td>回款</td><td class="amt-cell">¥600,000</td><td>2026-09-30</td><td><span class="ld-tag">已完成</span></td><td>小一</td></tr><tr><td>第2期</td><td>回款</td><td class="amt-cell">¥750,000</td><td>2026-11-25</td><td><span class="ld-tag">已完成</span></td><td>小一</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="record" hidden><div class="ld-panel-hd"><b>收付款记录</b><span class="ld-anno"><i>②</i>清单重复的「交易金额」按交易日期展示</span><span class="ld-more-top" data-viewall="record" data-contract="Con-202611-0002">查看全部 4 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>记录名称</th><th>类型</th><th>交易金额</th><th>交易日期</th><th>关联计划</th><th>关联发票</th><th>创建人</th></tr></thead><tbody><tr><td>第1期设备款</td><td>回款</td><td class="amt-cell">¥600,000</td><td>2026-09-28</td><td><span class="link-cell">第1期</span></td><td><span class="link-cell">智慧校园设备发票</span></td><td>小一</td></tr><tr><td>第2期设备款</td><td>回款</td><td class="amt-cell">¥750,000</td><td>2026-11-22</td><td><span class="link-cell">第2期</span></td><td><span class="link-cell">补充设备发票</span></td><td>小一</td></tr><tr><td>安装调试款</td><td>回款</td><td class="amt-cell">¥80,000</td><td>2026-11-25</td><td><span class="link-cell">第2期</span></td><td><span class="link-cell">安装服务发票</span></td><td>小一</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="invoice" hidden><div class="ld-panel-hd"><b>发票记录</b><span class="ld-anno"><i>③</i>审批中不计入已开票／已收票</span><span class="ld-more-top" data-viewall="invoice" data-contract="Con-202611-0002">查看全部 4 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>税率</th><th>开票日期</th><th>关联记录</th><th>创建人</th><th>审批状态</th></tr></thead><tbody><tr><td>智慧校园设备发票</td><td>销项</td><td>专票</td><td>13%</td><td>2026-10-08</td><td><span class="link-cell">第1期设备款</span></td><td>小一</td><td><span class="ld-tag">已通过</span></td></tr><tr><td>补充设备发票</td><td>销项</td><td>专票</td><td>13%</td><td>2026-11-10</td><td><span class="link-cell">第2期设备款</span></td><td>小一</td><td><span class="ld-tag">已通过</span></td></tr><tr><td>安装服务发票</td><td>销项</td><td>普票</td><td>6%</td><td>2026-11-28</td><td><span class="link-cell">安装调试款</span></td><td>小一</td><td><span class="ld-tag">已通过</span></td></tr></tbody></table></div></div></div></td></tr>
 
               <tr>
                 <td><div class="cname">医疗设备维保服务合同</div><div class="cno-line"><span class="cno" title="Con-202611-0003">Con-202611-0003</span><span class="approval-tag tag-pending" title="审核中：变更审批，提交人 王强 · 2026-12-08，本次修改金额，变更后 ¥360,000 待审批通过后生效">审核中</span></div><div class="meta">销售合同　负责人：王强</div></td>
                 <td><div class="customer">中诚医疗</div></td>
                 <td><div class="amt">¥300,000</div><div class="amt-small">履行中</div><div class="amt-small" style="color:#2b6fbf">变更后 ¥360,000 待生效</div></td>
-                <td><div class="prog-box"><div class="prog-head"><span>已回款 <b>¥50,000</b></span><span class="pct" style="color:#17a398">17%</span></div><div class="prog p-teal"><i style="width:17%"></i></div><div class="prog-foot">待回款 ¥250,000</div></div></td>
+                <td><div class="prog-box"><div class="prog-head"><span>已回款 <b>¥50,000</b></span><span class="pct" style="color:#00A6AB">17%</span></div><div class="prog p-teal"><i style="width:17%"></i></div><div class="prog-foot">待回款 ¥250,000</div></div></td>
                 <td><div class="prog-box"><div class="prog-head"><span>已开票 <b>¥0</b></span><span class="pct" style="color:#9aa0a8">0%</span></div><div class="prog p-gray"><i style="width:0%"></i></div><div class="prog-foot">待开票 ¥300,000</div></div></td>
                 <td><div class="minor">2026-01-01</div></td>
                 <td><div class="minor soon">2026-12-15</div><div class="sub" style="color:#c47a1a">8 天后到期</div></td>
                 <td><div class="plan-line">第1期回款 ¥150,000<div class="sub" style="color:#c47a1a">计划 12-10 · 3 日内到期</div></div></td>
                 <td><span class="ops" onclick="ledgerToggleDrill(this)">展开 ▾</span></td>
               </tr>
-              <tr class="drill" style="display:none"><td colspan="9"><div class="drill-in"><div class="dgrid">
-  <div class="dbox"><h5>合同收付款计划</h5><table><thead><tr><th>计划名称</th><th>类型</th><th>金额</th><th>计划完成日期</th><th>状态</th></tr></thead><tbody><tr><td>第1期</td><td>回款</td><td>¥150,000</td><td>2026-12-10</td><td>未完成（3 日内到期）</td></tr><tr><td>第2期</td><td>回款</td><td>¥150,000</td><td>2027-01-10</td><td>未完成</td></tr></tbody></table></div>
-  <div class="dbox"><h5>收付款记录</h5><table><thead><tr><th>记录名称</th><th>类型</th><th>金额</th><th>交易时间</th><th>关联计划</th></tr></thead><tbody><tr><td>首期维保服务费</td><td>回款</td><td>¥50,000</td><td>2026-11-05</td><td>第1期</td></tr></tbody></table></div>
-  <div class="dbox"><h5>发票记录</h5><table><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>发票金额</th><th>审批状态</th></tr></thead><tbody><tr><td>维保服务费发票</td><td>销项</td><td>普票</td><td>¥50,000</td><td><span style="color:#c47a1a">审批中</span></td></tr></tbody></table></div>
-</div></div></td></tr>
+              <tr class="drill" style="display:none"><td colspan="9"><div class="ld-stage" data-ctype="sale" data-contract="Con-202611-0003"><div class="ld-tabbar"><span class="ld-tab on" data-dtab="overview">概览</span><span class="ld-tab" data-dtab="plan">收付款计划 <i class="ld-cnt">2</i></span><span class="ld-tab" data-dtab="record">收付款记录 <i class="ld-cnt">1</i></span><span class="ld-tab" data-dtab="invoice">发票记录 <i class="ld-cnt">1</i></span></div><div class="ld-panel" data-dpanel="overview"><div class="ld-cards"><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">计</span>收付款计划<span class="ld-cnt">2</span></div><div class="ld-card-amt">¥300,000</div><div class="ld-card-lab">计划待回款金额</div><div class="ld-card-sub">最近到期 12-10 · 未完成 2 条</div><div class="ld-card-ft"><span class="ld-link" data-gotab="plan">查看明细 ›</span><span class="ld-anno"><i>①</i>销售＝待回款；采购＝待付款</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">录</span>收付款记录<span class="ld-cnt">1</span></div><div class="ld-card-amt">¥50,000</div><div class="ld-card-lab">已回款合计</div><div class="ld-card-sub">1 笔 · 最近 11-05</div><div class="ld-card-ft"><span class="ld-link" data-gotab="record">查看明细 ›</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">票</span>发票记录<span class="ld-cnt">1</span></div><div class="ld-card-amt">¥0</div><div class="ld-card-lab">已开票金额</div><div class="ld-card-sub">1 张 · 审批中 1 张</div><div class="ld-card-ft"><span class="ld-link" data-gotab="invoice">查看明细 ›</span></div></div></div></div><div class="ld-panel" data-dpanel="plan" hidden><div class="ld-panel-hd"><b>收付款计划</b><span class="ld-anno"><i>①</i>计划状态只使用未完成／部分完成／已完成</span><span class="ld-more-top" data-viewall="plan" data-contract="Con-202611-0003">查看全部 2 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>计划名称</th><th>计划类型</th><th>计划金额</th><th>计划完成时间</th><th>计划状态</th><th>负责人</th></tr></thead><tbody><tr><td>第1期</td><td>回款</td><td class="amt-cell">¥150,000</td><td>2026-12-10</td><td><span class="ld-tag warn">部分完成</span></td><td>王强</td></tr><tr><td>第2期</td><td>回款</td><td class="amt-cell">¥150,000</td><td>2027-01-10</td><td><span class="ld-tag warn">未完成</span></td><td>王强</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="record" hidden><div class="ld-panel-hd"><b>收付款记录</b><span class="ld-anno"><i>②</i>清单重复的「交易金额」按交易日期展示</span><span class="ld-more-top" data-viewall="record" data-contract="Con-202611-0003">查看全部 1 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>记录名称</th><th>类型</th><th>交易金额</th><th>交易日期</th><th>关联计划</th><th>关联发票</th><th>创建人</th></tr></thead><tbody><tr><td>首期维保服务费</td><td>回款</td><td class="amt-cell">¥50,000</td><td>2026-11-05</td><td><span class="link-cell">第1期</span></td><td>—</td><td>王强</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="invoice" hidden><div class="ld-panel-hd"><b>发票记录</b><span class="ld-anno"><i>③</i>审批中不计入已开票／已收票</span><span class="ld-more-top" data-viewall="invoice" data-contract="Con-202611-0003">查看全部 1 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>税率</th><th>开票日期</th><th>关联记录</th><th>创建人</th><th>审批状态</th></tr></thead><tbody><tr><td>维保服务费发票</td><td>销项</td><td>普票</td><td>6%</td><td>2026-11-20</td><td><span class="link-cell">首期维保服务费</span></td><td>王强</td><td><span class="ld-tag warn">审批中</span></td></tr></tbody></table></div></div></div></td></tr>
 
               <tr>
                 <td><div class="cname">设备定制加工合同</div><div class="cno-line"><span class="cno" title="Con-202611-0004">Con-202611-0004</span></div><div class="meta">销售合同　负责人：小一</div></td>
                 <td><div class="customer">东南制造</div></td>
                 <td><div class="amt">¥680,000</div><div class="amt-small">履行中</div></td>
-                <td><div class="prog-box"><div class="prog-head"><span>已回款 <b>¥400,000</b></span><span class="pct" style="color:#17a398">59%</span></div><div class="prog p-teal"><i style="width:59%"></i></div><div class="prog-foot">待回款 ¥280,000</div></div></td>
+                <td><div class="prog-box"><div class="prog-head"><span>已回款 <b>¥400,000</b></span><span class="pct" style="color:#00A6AB">59%</span></div><div class="prog p-teal"><i style="width:59%"></i></div><div class="prog-foot">待回款 ¥280,000</div></div></td>
                 <td><div class="prog-box"><div class="prog-head"><span>已开票 <b>¥680,000</b></span><span class="pct" style="color:#1d9e75">100%</span></div><div class="prog p-green"><i style="width:100%"></i></div><div class="prog-foot">已开票完成</div></div></td>
                 <td><div class="minor">2026-10-01</div></td>
                 <td><div class="minor danger">2026-12-05</div><div class="sub" style="color:#c0392b">已到期 2 天</div></td>
                 <td><div class="plan-line">第2期回款 ¥280,000<div class="sub" style="color:#c0392b">计划 11-20 · 逾期 17 天</div></div></td>
                 <td><span class="ops" onclick="ledgerToggleDrill(this)">展开 ▾</span></td>
               </tr>
-              <tr class="drill" style="display:none"><td colspan="9"><div class="drill-in"><div class="dgrid">
-  <div class="dbox"><h5>合同收付款计划</h5><table><thead><tr><th>计划名称</th><th>类型</th><th>金额</th><th>计划完成日期</th><th>状态</th></tr></thead><tbody><tr><td>第1期</td><td>回款</td><td>¥400,000</td><td>2026-10-20</td><td>已完成</td></tr><tr><td>第2期</td><td>回款</td><td>¥280,000</td><td>2026-11-20</td><td>未完成（逾期 17 天）</td></tr></tbody></table></div>
-  <div class="dbox"><h5>收付款记录</h5><table><thead><tr><th>记录名称</th><th>类型</th><th>金额</th><th>交易时间</th><th>关联计划</th></tr></thead><tbody><tr><td>第1期加工款</td><td>回款</td><td>¥400,000</td><td>2026-10-18</td><td>第1期</td></tr></tbody></table></div>
-  <div class="dbox"><h5>发票记录</h5><table><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>发票金额</th><th>审批状态</th></tr></thead><tbody><tr><td>设备加工费发票</td><td>销项</td><td>专票</td><td>¥400,000</td><td><span style="color:#1d9e75">已通过</span></td></tr><tr><td>设备加工费尾款发票</td><td>销项</td><td>专票</td><td>¥280,000</td><td><span style="color:#1d9e75">已通过</span></td></tr></tbody></table></div>
-</div></div></td></tr>
+              <tr class="drill" style="display:none"><td colspan="9"><div class="ld-stage" data-ctype="sale" data-contract="Con-202611-0004"><div class="ld-tabbar"><span class="ld-tab on" data-dtab="overview">概览</span><span class="ld-tab" data-dtab="plan">收付款计划 <i class="ld-cnt">2</i></span><span class="ld-tab" data-dtab="record">收付款记录 <i class="ld-cnt">1</i></span><span class="ld-tab" data-dtab="invoice">发票记录 <i class="ld-cnt">2</i></span></div><div class="ld-panel" data-dpanel="overview"><div class="ld-cards"><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">计</span>收付款计划<span class="ld-cnt">2</span></div><div class="ld-card-amt">¥280,000</div><div class="ld-card-lab">计划待回款金额</div><div class="ld-card-sub">最近到期 11-20 · 未完成 1 条</div><div class="ld-card-ft"><span class="ld-link" data-gotab="plan">查看明细 ›</span><span class="ld-anno"><i>①</i>销售＝待回款；采购＝待付款</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">录</span>收付款记录<span class="ld-cnt">1</span></div><div class="ld-card-amt">¥400,000</div><div class="ld-card-lab">已回款合计</div><div class="ld-card-sub">1 笔 · 最近 10-18</div><div class="ld-card-ft"><span class="ld-link" data-gotab="record">查看明细 ›</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">票</span>发票记录<span class="ld-cnt">2</span></div><div class="ld-card-amt">¥680,000</div><div class="ld-card-lab">已开票金额</div><div class="ld-card-sub">2 张 · 审批中 0 张</div><div class="ld-card-ft"><span class="ld-link" data-gotab="invoice">查看明细 ›</span></div></div></div></div><div class="ld-panel" data-dpanel="plan" hidden><div class="ld-panel-hd"><b>收付款计划</b><span class="ld-anno"><i>①</i>计划状态只使用未完成／部分完成／已完成</span><span class="ld-more-top" data-viewall="plan" data-contract="Con-202611-0004">查看全部 2 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>计划名称</th><th>计划类型</th><th>计划金额</th><th>计划完成时间</th><th>计划状态</th><th>负责人</th></tr></thead><tbody><tr><td>第1期</td><td>回款</td><td class="amt-cell">¥400,000</td><td>2026-10-20</td><td><span class="ld-tag">已完成</span></td><td>小一</td></tr><tr><td>第2期</td><td>回款</td><td class="amt-cell">¥280,000</td><td>2026-11-20</td><td><span class="ld-tag warn">未完成</span></td><td>小一</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="record" hidden><div class="ld-panel-hd"><b>收付款记录</b><span class="ld-anno"><i>②</i>清单重复的「交易金额」按交易日期展示</span><span class="ld-more-top" data-viewall="record" data-contract="Con-202611-0004">查看全部 1 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>记录名称</th><th>类型</th><th>交易金额</th><th>交易日期</th><th>关联计划</th><th>关联发票</th><th>创建人</th></tr></thead><tbody><tr><td>第1期加工款</td><td>回款</td><td class="amt-cell">¥400,000</td><td>2026-10-18</td><td><span class="link-cell">第1期</span></td><td><span class="link-cell">设备加工费发票</span></td><td>小一</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="invoice" hidden><div class="ld-panel-hd"><b>发票记录</b><span class="ld-anno"><i>③</i>审批中不计入已开票／已收票</span><span class="ld-more-top" data-viewall="invoice" data-contract="Con-202611-0004">查看全部 2 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>税率</th><th>开票日期</th><th>关联记录</th><th>创建人</th><th>审批状态</th></tr></thead><tbody><tr><td>设备加工费发票</td><td>销项</td><td>专票</td><td>13%</td><td>2026-10-22</td><td><span class="link-cell">第1期加工款</span></td><td>小一</td><td><span class="ld-tag">已通过</span></td></tr><tr><td>设备加工费尾款发票</td><td>销项</td><td>专票</td><td>13%</td><td>2026-11-24</td><td><span class="link-cell">第2期</span></td><td>小一</td><td><span class="ld-tag">已通过</span></td></tr></tbody></table></div></div></div></td></tr>
 
               <tr>
                 <td><div class="cname">物流运输服务框架合同</div><div class="cno-line"><span class="cno" title="Con-202611-0005">Con-202611-0005</span></div><div class="meta">采购合同　负责人：刘洋</div></td>
                 <td><div class="customer">西部物流</div></td>
                 <td><div class="amt">¥850,000</div><div class="amt-small">履行完毕</div></td>
                 <td><div class="prog-box"><div class="prog-head"><span>已付款 <b>¥900,000</b></span><span class="pct" style="color:#c0392b">100%</span></div><div class="prog p-red"><i style="width:100%"></i></div><div class="prog-foot"><span class="over">已超 ¥50,000</span></div></div></td>
-                <td><div class="prog-box"><div class="prog-head"><span>已收票 <b>¥600,000</b></span><span class="pct" style="color:#17a398">71%</span></div><div class="prog p-teal"><i style="width:71%"></i></div><div class="prog-foot">待收票 ¥250,000</div></div></td>
+                <td><div class="prog-box"><div class="prog-head"><span>已收票 <b>¥600,000</b></span><span class="pct" style="color:#00A6AB">71%</span></div><div class="prog p-teal"><i style="width:71%"></i></div><div class="prog-foot">待收票 ¥250,000</div></div></td>
                 <td><div class="minor">2026-05-01</div></td>
                 <td><div class="minor danger">2026-11-20</div><div class="sub" style="color:#c0392b">已到期 17 天</div></td>
                 <td><div class="plan-line">全部期次已完成<div class="sub">无未完成计划</div></div></td>
                 <td><span class="ops" onclick="ledgerToggleDrill(this)">展开 ▾</span></td>
               </tr>
-              <tr class="drill" style="display:none"><td colspan="9"><div class="drill-in"><div class="dgrid">
-  <div class="dbox"><h5>合同收付款计划</h5><table><thead><tr><th>计划名称</th><th>类型</th><th>金额</th><th>计划完成日期</th><th>状态</th></tr></thead><tbody><tr><td>第1期</td><td>付款</td><td>¥500,000</td><td>2026-10-08</td><td>已完成</td></tr><tr><td>第2期</td><td>付款</td><td>¥400,000</td><td>2026-11-08</td><td>已完成（超额 ¥50,000）</td></tr></tbody></table></div>
-  <div class="dbox"><h5>收付款记录</h5><table><thead><tr><th>记录名称</th><th>类型</th><th>金额</th><th>交易时间</th><th>关联计划</th></tr></thead><tbody><tr><td>第1期运输费</td><td>付款</td><td>¥500,000</td><td>2026-10-06</td><td>第1期</td></tr><tr><td>第2期运输费</td><td>付款</td><td>¥400,000</td><td>2026-11-06</td><td>第2期</td></tr></tbody></table></div>
-  <div class="dbox"><h5>发票记录</h5><table><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>发票金额</th><th>审批状态</th></tr></thead><tbody><tr><td>运输服务发票</td><td>进项</td><td>专票</td><td>¥600,000</td><td><span style="color:#1d9e75">已通过</span></td></tr></tbody></table></div>
-</div></div></td></tr>
+              <tr class="drill" style="display:none"><td colspan="9"><div class="ld-stage" data-ctype="purchase" data-contract="Con-202611-0005"><div class="ld-tabbar"><span class="ld-tab on" data-dtab="overview">概览</span><span class="ld-tab" data-dtab="plan">收付款计划 <i class="ld-cnt">2</i></span><span class="ld-tab" data-dtab="record">收付款记录 <i class="ld-cnt">2</i></span><span class="ld-tab" data-dtab="invoice">发票记录 <i class="ld-cnt">1</i></span></div><div class="ld-panel" data-dpanel="overview"><div class="ld-cards"><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">计</span>收付款计划<span class="ld-cnt">2</span></div><div class="ld-card-amt">¥0</div><div class="ld-card-lab">计划待付款金额</div><div class="ld-card-sub">全部计划已完成</div><div class="ld-card-ft"><span class="ld-link" data-gotab="plan">查看明细 ›</span><span class="ld-anno"><i>①</i>销售＝待回款；采购＝待付款</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">录</span>收付款记录<span class="ld-cnt">2</span></div><div class="ld-card-amt">¥900,000</div><div class="ld-card-lab">已付款合计</div><div class="ld-card-sub">2 笔 · 最近 11-06</div><div class="ld-card-ft"><span class="ld-link" data-gotab="record">查看明细 ›</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">票</span>发票记录<span class="ld-cnt">1</span></div><div class="ld-card-amt">¥600,000</div><div class="ld-card-lab">已收票金额</div><div class="ld-card-sub">1 张 · 审批中 0 张</div><div class="ld-card-ft"><span class="ld-link" data-gotab="invoice">查看明细 ›</span></div></div></div></div><div class="ld-panel" data-dpanel="plan" hidden><div class="ld-panel-hd"><b>收付款计划</b><span class="ld-anno"><i>①</i>计划状态只使用未完成／部分完成／已完成</span><span class="ld-more-top" data-viewall="plan" data-contract="Con-202611-0005">查看全部 2 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>计划名称</th><th>计划类型</th><th>计划金额</th><th>计划完成时间</th><th>计划状态</th><th>负责人</th></tr></thead><tbody><tr><td>第1期</td><td>付款</td><td class="amt-cell">¥500,000</td><td>2026-10-08</td><td><span class="ld-tag">已完成</span></td><td>刘洋</td></tr><tr><td>第2期</td><td>付款</td><td class="amt-cell">¥400,000</td><td>2026-11-08</td><td><span class="ld-tag">已完成</span></td><td>刘洋</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="record" hidden><div class="ld-panel-hd"><b>收付款记录</b><span class="ld-anno"><i>②</i>清单重复的「交易金额」按交易日期展示</span><span class="ld-more-top" data-viewall="record" data-contract="Con-202611-0005">查看全部 2 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>记录名称</th><th>类型</th><th>交易金额</th><th>交易日期</th><th>关联计划</th><th>关联发票</th><th>创建人</th></tr></thead><tbody><tr><td>第1期运输费</td><td>付款</td><td class="amt-cell">¥500,000</td><td>2026-10-06</td><td><span class="link-cell">第1期</span></td><td><span class="link-cell">运输服务发票</span></td><td>刘洋</td></tr><tr><td>第2期运输费</td><td>付款</td><td class="amt-cell">¥400,000</td><td>2026-11-06</td><td><span class="link-cell">第2期</span></td><td><span class="link-cell">运输服务发票</span></td><td>刘洋</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="invoice" hidden><div class="ld-panel-hd"><b>发票记录</b><span class="ld-anno"><i>③</i>审批中不计入已开票／已收票</span><span class="ld-more-top" data-viewall="invoice" data-contract="Con-202611-0005">查看全部 1 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>税率</th><th>开票日期</th><th>关联记录</th><th>创建人</th><th>审批状态</th></tr></thead><tbody><tr><td>运输服务发票</td><td>进项</td><td>专票</td><td>9%</td><td>2026-11-08</td><td><span class="link-cell">第1期运输费 / 第2期运输费</span></td><td>刘洋</td><td><span class="ld-tag">已通过</span></td></tr></tbody></table></div></div></div></td></tr>
 
               <tr>
                 <td><div class="cname">智能制造产线采购合同</div><div class="cno-line"><span class="cno" title="Con-202611-0006">Con-202611-0006</span></div><div class="meta">采购合同　负责人：陈静</div></td>
                 <td><div class="customer">南方供应链</div></td>
                 <td><div class="amt">¥200,000</div><div class="amt-small">履行中</div></td>
-                <td><div class="prog-box"><div class="prog-head"><span>已付款 <b>¥120,000</b></span><span class="pct" style="color:#17a398">60%</span></div><div class="prog p-teal"><i style="width:60%"></i></div><div class="prog-foot">待付款 ¥80,000</div></div></td>
-                <td><div class="prog-box"><div class="prog-head"><span>已收票 <b>¥150,000</b></span><span class="pct" style="color:#17a398">75%</span></div><div class="prog p-teal"><i style="width:75%"></i></div><div class="prog-foot">待收票 ¥50,000</div></div></td>
+                <td><div class="prog-box"><div class="prog-head"><span>已付款 <b>¥120,000</b></span><span class="pct" style="color:#00A6AB">60%</span></div><div class="prog p-teal"><i style="width:60%"></i></div><div class="prog-foot">待付款 ¥80,000</div></div></td>
+                <td><div class="prog-box"><div class="prog-head"><span>已收票 <b>¥150,000</b></span><span class="pct" style="color:#00A6AB">75%</span></div><div class="prog p-teal"><i style="width:75%"></i></div><div class="prog-foot">待收票 ¥50,000</div></div></td>
                 <td><div class="minor">2026-11-01</div></td>
                 <td><div class="minor">2027-03-31</div><div class="sub">距到期 114 天</div></td>
                 <td><div class="plan-line">第2期付款 ¥80,000<div class="sub">计划 12-28 · 未完成</div></div></td>
                 <td><span class="ops" onclick="ledgerToggleDrill(this)">展开 ▾</span></td>
               </tr>
-              <tr class="drill" style="display:none"><td colspan="9"><div class="drill-in"><div class="dgrid">
-  <div class="dbox"><h5>合同收付款计划</h5><table><thead><tr><th>计划名称</th><th>类型</th><th>金额</th><th>计划完成日期</th><th>状态</th></tr></thead><tbody><tr><td>第1期</td><td>付款</td><td>¥120,000</td><td>2026-11-15</td><td>已完成</td></tr><tr><td>第2期</td><td>付款</td><td>¥80,000</td><td>2026-12-28</td><td>未完成</td></tr></tbody></table></div>
-  <div class="dbox"><h5>收付款记录</h5><table><thead><tr><th>记录名称</th><th>类型</th><th>金额</th><th>交易时间</th><th>关联计划</th></tr></thead><tbody><tr><td>第1期设备款</td><td>付款</td><td>¥120,000</td><td>2026-11-13</td><td>第1期</td></tr></tbody></table></div>
-  <div class="dbox"><h5>发票记录</h5><table><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>发票金额</th><th>审批状态</th></tr></thead><tbody><tr><td>产线设备发票</td><td>进项</td><td>专票</td><td>¥150,000</td><td><span style="color:#1d9e75">已通过</span></td></tr></tbody></table></div>
-</div></div></td></tr>
+              <tr class="drill" style="display:none"><td colspan="9"><div class="ld-stage" data-ctype="purchase" data-contract="Con-202611-0006"><div class="ld-tabbar"><span class="ld-tab on" data-dtab="overview">概览</span><span class="ld-tab" data-dtab="plan">收付款计划 <i class="ld-cnt">2</i></span><span class="ld-tab" data-dtab="record">收付款记录 <i class="ld-cnt">1</i></span><span class="ld-tab" data-dtab="invoice">发票记录 <i class="ld-cnt">1</i></span></div><div class="ld-panel" data-dpanel="overview"><div class="ld-cards"><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">计</span>收付款计划<span class="ld-cnt">2</span></div><div class="ld-card-amt">¥80,000</div><div class="ld-card-lab">计划待付款金额</div><div class="ld-card-sub">最近到期 12-28 · 未完成 1 条</div><div class="ld-card-ft"><span class="ld-link" data-gotab="plan">查看明细 ›</span><span class="ld-anno"><i>①</i>销售＝待回款；采购＝待付款</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">录</span>收付款记录<span class="ld-cnt">1</span></div><div class="ld-card-amt">¥120,000</div><div class="ld-card-lab">已付款合计</div><div class="ld-card-sub">1 笔 · 最近 11-13</div><div class="ld-card-ft"><span class="ld-link" data-gotab="record">查看明细 ›</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">票</span>发票记录<span class="ld-cnt">1</span></div><div class="ld-card-amt">¥150,000</div><div class="ld-card-lab">已收票金额</div><div class="ld-card-sub">1 张 · 审批中 0 张</div><div class="ld-card-ft"><span class="ld-link" data-gotab="invoice">查看明细 ›</span></div></div></div></div><div class="ld-panel" data-dpanel="plan" hidden><div class="ld-panel-hd"><b>收付款计划</b><span class="ld-anno"><i>①</i>计划状态只使用未完成／部分完成／已完成</span><span class="ld-more-top" data-viewall="plan" data-contract="Con-202611-0006">查看全部 2 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>计划名称</th><th>计划类型</th><th>计划金额</th><th>计划完成时间</th><th>计划状态</th><th>负责人</th></tr></thead><tbody><tr><td>第1期</td><td>付款</td><td class="amt-cell">¥120,000</td><td>2026-11-15</td><td><span class="ld-tag">已完成</span></td><td>陈静</td></tr><tr><td>第2期</td><td>付款</td><td class="amt-cell">¥80,000</td><td>2026-12-28</td><td><span class="ld-tag warn">未完成</span></td><td>陈静</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="record" hidden><div class="ld-panel-hd"><b>收付款记录</b><span class="ld-anno"><i>②</i>清单重复的「交易金额」按交易日期展示</span><span class="ld-more-top" data-viewall="record" data-contract="Con-202611-0006">查看全部 1 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>记录名称</th><th>类型</th><th>交易金额</th><th>交易日期</th><th>关联计划</th><th>关联发票</th><th>创建人</th></tr></thead><tbody><tr><td>第1期设备款</td><td>付款</td><td class="amt-cell">¥120,000</td><td>2026-11-13</td><td><span class="link-cell">第1期</span></td><td><span class="link-cell">产线设备发票</span></td><td>陈静</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="invoice" hidden><div class="ld-panel-hd"><b>发票记录</b><span class="ld-anno"><i>③</i>审批中不计入已开票／已收票</span><span class="ld-more-top" data-viewall="invoice" data-contract="Con-202611-0006">查看全部 1 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>税率</th><th>开票日期</th><th>关联记录</th><th>创建人</th><th>审批状态</th></tr></thead><tbody><tr><td>产线设备发票</td><td>进项</td><td>专票</td><td>13%</td><td>2026-11-18</td><td><span class="link-cell">第1期设备款</span></td><td>陈静</td><td><span class="ld-tag">已通过</span></td></tr></tbody></table></div></div></div></td></tr>
 
               <tr>
                 <td><div class="cname">软件服务续费合同</div><div class="cno-line"><span class="cno" title="Con-202611-0007">Con-202611-0007</span><span class="approval-tag tag-pending" title="审核中：创建审批（历史合同补审），提交人 李娜 · 2026-12-08，本次编辑修改金额，变更后 ¥150,000 待审批通过后生效">审核中</span></div><div class="meta">销售合同　负责人：李娜</div></td>
@@ -1833,11 +1872,7 @@
                 <td><div class="plan-line">第1期回款 ¥120,000<div class="sub">计划 12-12 · 未完成</div></div></td>
                 <td><span class="ops" onclick="ledgerToggleDrill(this)">展开 ▾</span></td>
               </tr>
-              <tr class="drill" style="display:none"><td colspan="9"><div class="drill-in"><div class="dgrid">
-  <div class="dbox"><h5>合同收付款计划</h5><table><thead><tr><th>计划名称</th><th>类型</th><th>金额</th><th>计划完成日期</th><th>状态</th></tr></thead><tbody><tr><td>第1期</td><td>回款</td><td>¥120,000</td><td>2026-12-12</td><td>未完成</td></tr></tbody></table></div>
-  <div class="dbox"><h5>收付款记录</h5><table><thead><tr><th>记录名称</th><th>类型</th><th>金额</th><th>交易时间</th><th>关联计划</th></tr></thead><tbody><tr><td colspan="5" style="text-align:center;color:#a8aeb5;padding:12px">暂无记录</td></tr></tbody></table></div>
-  <div class="dbox"><h5>发票记录</h5><table><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>发票金额</th><th>审批状态</th></tr></thead><tbody><tr><td colspan="5" style="text-align:center;color:#a8aeb5;padding:12px">暂无记录</td></tr></tbody></table></div>
-</div></div></td></tr>
+              <tr class="drill" style="display:none"><td colspan="9"><div class="ld-stage" data-ctype="sale" data-contract="Con-202611-0007"><div class="ld-tabbar"><span class="ld-tab on" data-dtab="overview">概览</span><span class="ld-tab" data-dtab="plan">收付款计划 <i class="ld-cnt">1</i></span><span class="ld-tab" data-dtab="record">收付款记录 <i class="ld-cnt">0</i></span><span class="ld-tab" data-dtab="invoice">发票记录 <i class="ld-cnt">0</i></span></div><div class="ld-panel" data-dpanel="overview"><div class="ld-cards"><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">计</span>收付款计划<span class="ld-cnt">1</span></div><div class="ld-card-amt">¥120,000</div><div class="ld-card-lab">计划待回款金额</div><div class="ld-card-sub">最近到期 12-12 · 未完成 1 条</div><div class="ld-card-ft"><span class="ld-link" data-gotab="plan">查看明细 ›</span><span class="ld-anno"><i>①</i>销售＝待回款；采购＝待付款</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">录</span>收付款记录<span class="ld-cnt">0</span></div><div class="ld-card-amt">暂无记录</div><div class="ld-card-lab">已回款合计</div><div class="ld-card-sub">暂无收付款记录</div><div class="ld-card-ft"><span class="ld-link" data-gotab="record">查看明细 ›</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">票</span>发票记录<span class="ld-cnt">0</span></div><div class="ld-card-amt">暂无发票</div><div class="ld-card-lab">已开票金额</div><div class="ld-card-sub">暂无发票记录</div><div class="ld-card-ft"><span class="ld-link" data-gotab="invoice">查看明细 ›</span></div></div></div></div><div class="ld-panel" data-dpanel="plan" hidden><div class="ld-panel-hd"><b>收付款计划</b><span class="ld-anno"><i>①</i>计划状态只使用未完成／部分完成／已完成</span><span class="ld-more-top" data-viewall="plan" data-contract="Con-202611-0007">查看全部 1 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>计划名称</th><th>计划类型</th><th>计划金额</th><th>计划完成时间</th><th>计划状态</th><th>负责人</th></tr></thead><tbody><tr><td>第1期</td><td>回款</td><td class="amt-cell">¥120,000</td><td>2026-12-12</td><td><span class="ld-tag warn">未完成</span></td><td>李娜</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="record" hidden><div class="ld-panel-hd"><b>收付款记录</b><span class="ld-anno"><i>②</i>清单重复的「交易金额」按交易日期展示</span><span class="ld-more-top" data-viewall="record" data-contract="Con-202611-0007">查看全部 0 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>记录名称</th><th>类型</th><th>交易金额</th><th>交易日期</th><th>关联计划</th><th>关联发票</th><th>创建人</th></tr></thead><tbody><tr><td class="ld-empty" colspan="7">暂无数据</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="invoice" hidden><div class="ld-panel-hd"><b>发票记录</b><span class="ld-anno"><i>③</i>审批中不计入已开票／已收票</span><span class="ld-more-top" data-viewall="invoice" data-contract="Con-202611-0007">查看全部 0 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>税率</th><th>开票日期</th><th>关联记录</th><th>创建人</th><th>审批状态</th></tr></thead><tbody><tr><td class="ld-empty" colspan="8">暂无数据</td></tr></tbody></table></div></div></div></td></tr>
 
               <tr>
                 <td><div class="cname">战略合作框架协议</div><div class="cno-line"><span class="cno" title="Con-202611-0008">Con-202611-0008</span></div><div class="meta">销售合同　负责人：李娜</div></td>
@@ -1850,17 +1885,13 @@
                 <td><div class="plan-line" style="color:#a8aeb5">—<div class="sub">无金额合同不生成计划</div></div></td>
                 <td><span class="ops" onclick="ledgerToggleDrill(this)">展开 ▾</span></td>
               </tr>
-              <tr class="drill" style="display:none"><td colspan="9"><div class="drill-in"><div class="dgrid">
-  <div class="dbox"><h5>合同收付款计划</h5><p style="margin:0;font-size:11px;color:#8b929a;line-height:1.8">无金额合同不参与金额统计、进度计算与超额／到期预警。金额模式仅允许由无金额单向改为固定／动态金额，且仅可修改一次。</p></div>
-  <div class="dbox"><h5>收付款记录</h5><table><thead><tr><th>记录名称</th><th>类型</th><th>金额</th><th>交易时间</th><th>关联计划</th></tr></thead><tbody><tr><td colspan="5" style="text-align:center;color:#a8aeb5;padding:12px">暂无记录</td></tr></tbody></table></div>
-  <div class="dbox"><h5>发票记录</h5><table><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>发票金额</th><th>审批状态</th></tr></thead><tbody><tr><td colspan="5" style="text-align:center;color:#a8aeb5;padding:12px">暂无记录</td></tr></tbody></table></div>
-</div></div></td></tr>
+              <tr class="drill" style="display:none"><td colspan="9"><div class="ld-stage" data-ctype="sale" data-contract="Con-202611-0008"><div class="ld-tabbar"><span class="ld-tab on" data-dtab="overview">概览</span><span class="ld-tab" data-dtab="plan">收付款计划 <i class="ld-cnt">0</i></span><span class="ld-tab" data-dtab="record">收付款记录 <i class="ld-cnt">0</i></span><span class="ld-tab" data-dtab="invoice">发票记录 <i class="ld-cnt">0</i></span></div><div class="ld-panel" data-dpanel="overview"><div class="ld-cards"><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">计</span>收付款计划<span class="ld-cnt">0</span></div><div class="ld-card-amt">暂无计划</div><div class="ld-card-lab">计划待回款金额</div><div class="ld-card-sub">暂无收付款计划</div><div class="ld-card-ft"><span class="ld-link" data-gotab="plan">查看明细 ›</span><span class="ld-anno"><i>①</i>销售＝待回款；采购＝待付款</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">录</span>收付款记录<span class="ld-cnt">0</span></div><div class="ld-card-amt">暂无记录</div><div class="ld-card-lab">已回款合计</div><div class="ld-card-sub">暂无收付款记录</div><div class="ld-card-ft"><span class="ld-link" data-gotab="record">查看明细 ›</span></div></div><div class="ld-card"><div class="ld-card-hd"><span class="ld-card-ico">票</span>发票记录<span class="ld-cnt">0</span></div><div class="ld-card-amt">暂无发票</div><div class="ld-card-lab">已开票金额</div><div class="ld-card-sub">暂无发票记录</div><div class="ld-card-ft"><span class="ld-link" data-gotab="invoice">查看明细 ›</span></div></div></div></div><div class="ld-panel" data-dpanel="plan" hidden><div class="ld-panel-hd"><b>收付款计划</b><span class="ld-anno"><i>①</i>计划状态只使用未完成／部分完成／已完成</span><span class="ld-more-top" data-viewall="plan" data-contract="Con-202611-0008">查看全部 0 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>计划名称</th><th>计划类型</th><th>计划金额</th><th>计划完成时间</th><th>计划状态</th><th>负责人</th></tr></thead><tbody><tr><td class="ld-empty" colspan="6">暂无数据</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="record" hidden><div class="ld-panel-hd"><b>收付款记录</b><span class="ld-anno"><i>②</i>清单重复的「交易金额」按交易日期展示</span><span class="ld-more-top" data-viewall="record" data-contract="Con-202611-0008">查看全部 0 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>记录名称</th><th>类型</th><th>交易金额</th><th>交易日期</th><th>关联计划</th><th>关联发票</th><th>创建人</th></tr></thead><tbody><tr><td class="ld-empty" colspan="7">暂无数据</td></tr></tbody></table></div></div><div class="ld-panel" data-dpanel="invoice" hidden><div class="ld-panel-hd"><b>发票记录</b><span class="ld-anno"><i>③</i>审批中不计入已开票／已收票</span><span class="ld-more-top" data-viewall="invoice" data-contract="Con-202611-0008">查看全部 0 条 ›</span></div><div class="ld-table-wrap"><table class="ld-table"><thead><tr><th>发票名称</th><th>开票方向</th><th>开票类型</th><th>税率</th><th>开票日期</th><th>关联记录</th><th>创建人</th><th>审批状态</th></tr></thead><tbody><tr><td class="ld-empty" colspan="8">暂无数据</td></tr></tbody></table></div></div></div></td></tr>
 
             </tbody>
           </table>
         </div>
         <div class="legend">
-          <b>进度展示：</b><span class="dot" style="background:#17a398"></span>进行中<span class="dot" style="background:#1d9e75;margin-left:10px"></span>已完成<span class="dot" style="background:#c0392b;margin-left:10px"></span>超额（进度条满格，红字标注超出金额）
+          <b>进度展示：</b><span class="dot" style="background:#00A6AB"></span>进行中<span class="dot" style="background:#1d9e75;margin-left:10px"></span>已完成<span class="dot" style="background:#c0392b;margin-left:10px"></span>超额（进度条满格，红字标注超出金额）
           <br>
           <b>预警分级：</b><span class="dot" style="background:#c0392b"></span>红色＝已到期未完成／计划逾期／金额超额<span class="dot" style="background:#c47a1a;margin-left:10px"></span>橙色＝即将到期／计划 7 日内到期
           <br>
@@ -11222,11 +11253,18 @@
     tip.textContent = picked ? '当前筛选：' + name + '（示意，实际页面按此过滤下方合同列表）' : '';
   };
 
+  // 视图下拉：同步一级范围按钮选中态
+  window.ledgerViewFilter = function (sel) {
+    var r = root();
+    var idx = { all: 0, mine: 1, department: 2 }[sel.value];
+    var tabs = r.querySelectorAll('.scope-row .tab-l2:not(.add)');
+    tabs.forEach(function (tab, i) { tab.classList.toggle('on', i === idx); });
+  };
+
   // 合同类型筛选：全部 / 销售合同 / 采购合同，联动卡片与台账列表
   window.ledgerFilterType = function (el) {
     var r = root();
-    var type = el.getAttribute('data-type'); // all | sale | purchase
-    r.querySelectorAll('.type-chip').forEach(function (c) { c.classList.toggle('on', c === el); });
+    var type = el.value || el.getAttribute('data-type'); // all | sale | purchase
 
     // 1) 卡片只展示对应类型的一栏
     var sums = r.querySelector('#sums');
@@ -11254,6 +11292,65 @@
       }
     });
   };
+})();
+</script>
+
+<script>
+/* ===== 合同台账展开详情交互（Tab 就地切换 / 查看全部进入合同详情） ===== */
+(function () {
+  var root = document.getElementById('ledgerView');
+  if (!root) return;
+
+  function stageOf(el) { return el ? el.closest('.ld-stage') : null; }
+  function activate(stage, key) {
+    if (!stage) return;
+    stage.querySelectorAll('.ld-tab').forEach(function (t) { t.classList.toggle('on', t.dataset.dtab === key); });
+    stage.querySelectorAll('.ld-panel').forEach(function (p) { p.hidden = p.dataset.dpanel !== key; });
+  }
+  function openDetail(el) {
+    var no = el.dataset.contract;
+    var tr = el.closest('tr.drill');
+    var main = tr && tr.previousElementSibling;
+    var name = main && main.querySelector('.cname') ? main.querySelector('.cname').textContent.trim() : no;
+    var meta = main && main.querySelector('.meta') ? main.querySelector('.meta').textContent.trim() : '';
+    var partner = main && main.querySelector('.customer') ? main.querySelector('.customer').textContent.trim() : '';
+    var owner = (meta.match(/负责人：\s*([^\s　]+)/) || [])[1] || '小一';
+    var purchase = meta.indexOf('采购合同') >= 0;
+    var amount = main && main.querySelector('.amt') ? (main.querySelector('.amt').textContent.replace(/[^\d,.]/g, '') || '0') : '0';
+    var base = (typeof contracts !== 'undefined' && contracts[0]) ? contracts[0] : {};
+    var c = Object.assign({}, base, {
+      no: no, name: name, partner: partner, owner: owner,
+      contractType: purchase ? '采购合同' : '销售合同',
+      businessType: purchase ? '采购' : '销售',
+      amount: amount, received: '0.00',
+      contractStatus: ['履行中', 'active'], approvalStatus: ['已通过', 'approved']
+    });
+    var key = el.dataset.viewall;
+    var target = { plan: 'planTab', record: 'recordTab', invoice: 'invoiceTab' }[key];
+    if (typeof showDetail === 'function') showDetail(c);
+    if (target) setTimeout(function () {
+      var tab = document.querySelector('#detailView .tab[data-tab="' + target + '"]');
+      if (tab) tab.click();
+    }, 60);
+  }
+
+  root.addEventListener('click', function (e) {
+    var tab = e.target.closest('.ld-tab');
+    if (tab) { activate(stageOf(tab), tab.dataset.dtab); return; }
+    var ts = e.target.closest('.ts-toggle');
+    if (ts) {
+      var sums = root.querySelector('#sums');
+      var expanded = ts.dataset.tsstate === 'expanded';
+      if (sums) sums.hidden = !!expanded;
+      ts.dataset.tsstate = expanded ? 'collapsed' : 'expanded';
+      ts.textContent = expanded ? '展开全部 ›' : '收起 ↑';
+      return;
+    }
+    var go = e.target.closest('[data-gotab]');
+    if (go) { activate(stageOf(go), go.dataset.gotab); return; }
+    var more = e.target.closest('[data-viewall]');
+    if (more) { openDetail(more); return; }
+  });
 })();
 </script>
 </body>
