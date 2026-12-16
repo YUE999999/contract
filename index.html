@@ -1271,7 +1271,7 @@
 #ledgerView .tab-l1.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #00A6AB; border-radius: 2px; }
 #ledgerView .tabs-l1 .l1-right { margin-left: auto; font-size: 11px; color: #a8aeb5; }
 #ledgerView .tabs-l2 { display: flex; align-items: center; gap: 8px; }
-#ledgerView .tab-l2 { height: 30px; padding: 0 14px; border: 1px solid #E3E6EA; border-radius: 4px; background: #F7F8FA; color: #4B5563; font-family: inherit; font-size: 12px; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+#ledgerView .tab-l2 { height: 30px; padding: 0 14px; border: 1px solid transparent; border-radius: 4px; background: #F7F8FA; color: #4B5563; font-family: inherit; font-size: 12px; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 #ledgerView .tab-l2.on { background: #E5F6F6; color: #007F84; border-color: transparent; }
 #ledgerView .tab-l2.add { color: #4B5563; border: 1px solid #DDE2E7; background: #fff; }
 #ledgerView .ledger-filter-panel { padding: 10px 14px 12px; margin-bottom: 10px; }
@@ -1282,7 +1282,9 @@
 #ledgerView .view-select .vs-caret { color: #b6bdc6; font-size: 10px; }
 #ledgerView .filter-row { display: flex; align-items: center; gap: 10px; padding-top: 10px; flex-wrap: wrap; }
 #ledgerView .type-label { font-size: 12px; color: #1F2329; font-weight: 400; white-space: nowrap; }
-#ledgerView .type-select { height: 28px; min-width: 96px; padding: 0 8px; border: 1px solid #DDE2E7; border-radius: 4px; background: #fff; color: #1F2329; font-family: inherit; font-size: 12px; font-weight: 400; cursor: pointer; outline: none; }
+#ledgerView .type-select-box { height: 28px; min-width: 148px; padding: 0 8px; border: 1px solid #DDE2E7; border-radius: 4px; background: #fff; display: inline-flex; align-items: center; gap: 6px; }
+#ledgerView .type-select-box .type-field-lab { color: #8A9A9A; font-size: 12px; font-weight: 400; white-space: nowrap; }
+#ledgerView .type-select { flex: 1; min-width: 0; height: 26px; padding: 0; border: 0; outline: 0; background: transparent; color: #1F2329; font-family: inherit; font-size: 12px; font-weight: 400; cursor: pointer; }
 #ledgerView .sums[data-filter="sale"] .sum-cols, #ledgerView .sums[data-filter="purchase"] .sum-cols { grid-template-columns: 1fr; }
 #ledgerView .sums[data-filter="sale"] .sum-col[data-type="purchase"], #ledgerView .sums[data-filter="purchase"] .sum-col[data-type="sale"] { display: none; }
 #ledgerView .sums[data-filter="purchase"] .sum-col[data-type="purchase"] { border-left: none; padding-left: 0; }
@@ -1415,9 +1417,9 @@
 #ledgerView .drill td { background: #fff; padding: 0; }
 #ledgerView .ld-stage { padding: 12px 16px 14px; background: #fff; border-left: 3px solid #00A6AB; }
 #ledgerView .ld-tabbar { display: flex; align-items: center; gap: 6px; height: 32px; margin-bottom: 10px; flex-wrap: wrap; }
-#ledgerView .ld-tab { height: 28px; padding: 0 14px; border-radius: 14px; background: #fff; border: 1px solid #E3EDED; color: #646A73; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
-#ledgerView .ld-tab:hover { color: #00A6AB; border-color: #B2E5E6; }
-#ledgerView .ld-tab.on { background: #E5F6F6; color: #007F84; border-color: #B2E5E6; font-weight: 600; }
+#ledgerView .ld-tab { height: 28px; padding: 0 14px; border-radius: 14px; background: #F5F7F8; border: 1px solid transparent; color: #646A73; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+#ledgerView .ld-tab:hover { color: #00A6AB; }
+#ledgerView .ld-tab.on { background: #E5F6F6; color: #007F84; border-color: transparent; font-weight: 600; }
 #ledgerView .ld-cnt { font-style: normal; min-width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 8px; background: #E5F6F6; color: #007F84; font-size: 10px; font-weight: 600; padding: 0 4px; }
 #ledgerView .ld-tab.on .ld-cnt { background: #fff; color: #007F84; }
 #ledgerView .ld-panel { background: #fff; border: 1px solid #E3EDED; border-radius: 6px; padding: 14px 16px; }
@@ -1748,12 +1750,14 @@
           </div>
         </div>
         <div class="filter-row">
-          <label class="type-label" for="ledgerTypeSelect">合同类型：</label>
-          <select id="ledgerTypeSelect" class="type-select" onchange="ledgerFilterType(this)">
-            <option value="all">全部</option>
-            <option value="sale">销售合同</option>
-            <option value="purchase">采购合同</option>
-          </select>
+          <div class="type-select-box">
+            <span class="type-field-lab">合同类型：</span>
+            <select id="ledgerTypeSelect" class="type-select" onchange="ledgerFilterType(this)" aria-label="合同类型">
+              <option value="all">全部</option>
+              <option value="sale">销售合同</option>
+              <option value="purchase">采购合同</option>
+            </select>
+          </div>
           <div class="quickfilter">
             <span class="qf-item all picked" onclick="ledgerFilterQuick(this,'全部合同')">全部合同 <b>8</b></span>
             <span class="qf-item warn" onclick="ledgerFilterQuick(this,'待处理')">待处理 <b>5</b></span>
