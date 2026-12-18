@@ -1664,6 +1664,28 @@
 #wbDateModal .wdp-ok:hover { background: #008f96; }
 #workbenchView .wb-date-picker { cursor: pointer; }
 #workbenchView .wb-date-picker:hover { border-color: #00A6AB; color: #007F84; }
+
+/* 系统 > 公司管理 */
+#companyMgmtView .page-heading h1 { font-size: 18px; font-weight: 600; }
+#companyMgmtView .cmgmt-card { border: 1px solid #EEF0F2; box-shadow: none; }
+#companyMgmtView .cmgmt-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 13px; }
+#companyMgmtView .cmgmt-table th { padding: 12px 16px; text-align: left; color: #8C99AA; font-weight: 400; background: #fff; border-bottom: 1px solid #EEF0F2; }
+#companyMgmtView .cmgmt-table td { padding: 13px 16px; color: #333; border-bottom: 1px solid #F0F2F4; }
+#companyMgmtView .cmgmt-table tbody tr:last-child td { border-bottom: 0; }
+#companyMgmtView .cmgmt-table tbody tr:hover { background: #FAFBFC; }
+/* 覆盖全局 th/td:first-child、last-child 的 sticky，避免“操作”列吸右遮挡“当前公司”列 */
+#companyMgmtView .cmgmt-table th:first-child, #companyMgmtView .cmgmt-table td:first-child,
+#companyMgmtView .cmgmt-table th:last-child, #companyMgmtView .cmgmt-table td:last-child { position: static; box-shadow: none; }
+#companyMgmtView .cmgmt-table th:first-child, #companyMgmtView .cmgmt-table td:first-child { width: 30%; }
+#companyMgmtView .cmgmt-table th:nth-child(2), #companyMgmtView .cmgmt-table td:nth-child(2) { width: 18%; }
+#companyMgmtView .cmgmt-table th:nth-child(3), #companyMgmtView .cmgmt-table td:nth-child(3) { width: 14%; }
+#companyMgmtView .cmgmt-table th:nth-child(4), #companyMgmtView .cmgmt-table td:nth-child(4) { width: 16%; }
+#companyMgmtView .cmgmt-current { color: #333; }
+#companyMgmtView .cmgmt-op { display: flex; gap: 14px; }
+#companyMgmtView .cmgmt-op span { color: #00A6AB; cursor: pointer; }
+#companyMgmtView .cmgmt-op span:hover { text-decoration: underline; }
+#companyMgmtView .btn.primary { background: #00A6AB; border-color: #00A6AB; box-shadow: none; height: 32px; padding: 0 16px; font-size: 13px; }
+#companyMgmtView .btn.primary:hover { background: #008F96; border-color: #008F96; }
 #workbenchView .wb-overview-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 #workbenchView .wb-ov-card { padding: 12px 16px; min-height: 88px; background: #fff; border: 1px solid var(--line); border-radius: var(--border-radius-medium); }
 #workbenchView .wb-ov-top { display: flex; align-items: center; gap: 6px; }
@@ -1722,7 +1744,7 @@
         <div class="nav-item nav-parent expanded"><div class="nav-item-main"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h8"/></svg><span class="nav-label">基础数据</span></div><svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="nav-children"><div class="nav-child">签约主体管理</div><div class="nav-child">工商抬头</div></div>
         <div class="nav-item nav-parent expanded"><div class="nav-item-main"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 2 3-.2.8 2.8 2.4 1.8-1.2 2.7 1.2 2.7-2.4 1.8-.8 2.8-3-.2-2 2-2-2-3 .2-.8-2.8-2.4-1.8L5 12l-1.2-2.7 2.4-1.8L7 4.8l3 .2z"/><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">系统</span></div><svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
-        <div class="nav-children"><div class="nav-child">组织架构</div><div class="nav-child">角色权限</div><div class="nav-child">模块配置</div><div class="nav-child">流程管理</div><div class="nav-child">系统日志</div></div>
+        <div class="nav-children"><div class="nav-child" data-page="orgStructure">组织架构</div><div class="nav-child" data-page="companyMgmt">公司管理</div><div class="nav-child">角色权限</div><div class="nav-child">模块配置</div><div class="nav-child">流程管理</div><div class="nav-child">系统日志</div></div>
       </nav>
     </aside>
 
@@ -3158,6 +3180,50 @@
           </div>
         </div>
 
+        <div id="companyMgmtView" style="display: none;">
+          <div class="page-heading"><div><h1>公司管理</h1></div><div class="actions"><button class="btn primary" id="createCompanyBtn">创建公司</button></div></div>
+          <div class="card cmgmt-card">
+            <table class="cmgmt-table">
+              <thead><tr><th>公司名称</th><th>公司简称</th><th>负责人</th><th>状态</th><th>当前公司</th><th>操作</th></tr></thead>
+              <tbody id="cmCompanyRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+
+        <div id="orgStructureView" style="display: none;">
+          <div class="org-layout">
+            <aside class="org-tree">
+              <div class="org-tree-top">
+                <div class="org-search"><input id="orgTreeSearch" placeholder="通过名称搜索" aria-label="搜索公司或部门" /><button type="button" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div>
+                <div class="org-tree-actions">
+                  <button type="button" class="btn primary" id="orgAddMemberBtn">添加成员</button>
+                  <button type="button" class="btn" id="orgMoreBtn">更多 ⌄</button>
+                </div>
+              </div>
+              <div class="org-tree-list" id="orgTreeList"></div>
+            </aside>
+            <section class="org-main">
+              <div class="org-toolbar">
+                <div class="org-search"><input id="orgMemberSearch" placeholder="通过名称搜索" aria-label="搜索成员" /><button type="button" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div>
+                <div class="org-tool-icons">
+                  <button type="button" class="customer-tool-btn" title="筛选"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg></button>
+                  <button type="button" class="customer-tool-btn" title="列设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9M4.6 9a1.7 1.7 0 0 0-.3-1.9"/></svg></button>
+                  <button type="button" class="customer-tool-btn" title="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+                  <button type="button" class="customer-tool-btn" title="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 0 0-14.8-4L4 9"/><path d="M4 4v5h5M4 13a8 8 0 0 0 14.8 4L20 15"/><path d="M20 20v-5h-5"/></svg></button>
+                </div>
+              </div>
+              <div class="org-table-wrap">
+                <table class="org-table">
+                  <thead><tr><th><input type="checkbox" id="orgCheckAll" aria-label="全选" /></th><th>序号</th><th>姓名</th><th>状态</th><th>性别</th><th>手机号</th><th>邮箱</th><th>部门</th><th>角色</th><th>工作城市</th><th>入职日期</th><th>操作</th></tr></thead>
+                  <tbody id="orgMemberRows"></tbody>
+                </table>
+              </div>
+              <div class="org-foot"><span id="orgCount">共 0 人</span></div>
+            </section>
+          </div>
+        </div>
+
         <div id="listView" style="display: none;">
           <div class="card contract-list-toolbar">
             <div class="contract-list-actions"><button class="btn primary" id="addBtn">新建合同</button><button class="btn brand-outline" id="importBtn" data-create="合同导入">导入合同</button><button class="btn brand-outline" id="exportBtn">导出所有页</button></div>
@@ -4295,7 +4361,7 @@
       if (mgmt) mgmt.classList.toggle('has-active-child', page === 'list' || page === 'ledger');
     }
     function hideAllViews() {
-      [ledgerView, workbenchView, customerView, customerDetailView, customerFormView, followFormView, paymentPlanView, paymentRecordView, invoiceListView, listView, detailView, formView, contractChangeView, document.getElementById('companyListView')].forEach(view => {
+      [ledgerView, workbenchView, customerView, customerDetailView, customerFormView, followFormView, paymentPlanView, paymentRecordView, invoiceListView, listView, detailView, formView, contractChangeView, document.getElementById('companyListView'), document.getElementById('companyMgmtView'), document.getElementById('orgStructureView')].forEach(view => {
         if (view) {
           view.style.display = 'none';
           view.hidden = true;
@@ -4540,6 +4606,22 @@
 
       renderCompanies();
       console.log('=== showCompanyList 执行完成 ===');
+    }
+
+    function showCompanyMgmt() {
+      hideAllViews();
+      var v = document.getElementById('companyMgmtView');
+      if (v) { v.style.display = 'block'; v.hidden = false; }
+      setActiveNav('companyMgmt');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showOrgStructure() {
+      hideAllViews();
+      var v = document.getElementById('orgStructureView');
+      if (v) { v.style.display = 'block'; v.hidden = false; }
+      setActiveNav('orgStructure');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.orgRenderAll) window.orgRenderAll();
     }
 
     function getFilteredPaymentRecords() {
@@ -8306,6 +8388,14 @@
           console.log('调用 showCompanyList()');
           showCompanyList();
         }
+        else if (page === 'companyMgmt') {
+          console.log('调用 showCompanyMgmt()');
+          showCompanyMgmt();
+        }
+        else if (page === 'orgStructure') {
+          console.log('调用 showOrgStructure()');
+          showOrgStructure();
+        }
 
         console.log('=== 导航菜单点击处理完成 ===');
       });
@@ -11751,5 +11841,873 @@
   });
 })();
 </script>
+
+<style id="cmOrgStyles">
+/* ===== 公司管理：负责人列 ===== */
+#companyMgmtView .cmgmt-table th:nth-child(1), #companyMgmtView .cmgmt-table td:nth-child(1) { width: 26%; }
+#companyMgmtView .cmgmt-table th:nth-child(2), #companyMgmtView .cmgmt-table td:nth-child(2) { width: 12%; }
+#companyMgmtView .cmgmt-table th:nth-child(3), #companyMgmtView .cmgmt-table td:nth-child(3) { width: 14%; }
+#companyMgmtView .cmgmt-table th:nth-child(4), #companyMgmtView .cmgmt-table td:nth-child(4) { width: 10%; }
+#companyMgmtView .cmgmt-table th:nth-child(5), #companyMgmtView .cmgmt-table td:nth-child(5) { width: 12%; }
+#companyMgmtView .cm-owner-link { color: #333; cursor: pointer; }
+#companyMgmtView .cm-owner-link:hover { text-decoration: underline; }
+#companyMgmtView .cmgmt-op span[data-act="owner"] { color: #00A6AB; }
+
+/* ===== 组织架构页面 ===== */
+#orgStructureView .org-layout { display: flex; gap: 12px; height: calc(100vh - 150px); min-height: 520px; }
+#orgStructureView .org-tree { width: 260px; flex: none; background: #fff; border: 1px solid #EEF0F2; border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; }
+#orgStructureView .org-tree-top { padding: 12px; border-bottom: 1px solid #F0F2F4; }
+#orgStructureView .org-search { position: relative; height: 32px; }
+#orgStructureView .org-search input { width: 100%; height: 32px; padding: 0 34px 0 10px; box-sizing: border-box; border: 1px solid #E3E7EA; border-radius: 4px; font-size: 12px; color: #333; outline: none; }
+#orgStructureView .org-search input:focus { border-color: #00A6AB; }
+#orgStructureView .org-search button { position: absolute; right: 0; top: 0; width: 32px; height: 32px; border: 0; background: transparent; color: #8A9A9A; cursor: pointer; display: grid; place-items: center; }
+#orgStructureView .org-search button svg { width: 15px; height: 15px; }
+#orgStructureView .org-tree-actions { display: flex; gap: 8px; margin-top: 10px; }
+#orgStructureView .org-tree-actions .btn { height: 32px; padding: 0 12px; font-size: 12px; }
+#orgStructureView .org-tree-list { flex: 1; overflow: auto; padding: 6px 0; }
+#orgStructureView .org-tree-item { display: flex; align-items: center; height: 34px; padding: 0 12px; font-size: 13px; color: #333; cursor: pointer; user-select: none; }
+#orgStructureView .org-tree-item:hover { background: #F5FAFA; }
+#orgStructureView .org-tree-item.on { background: #E5F6F6; color: #007F84; }
+#orgStructureView .org-tree-item .caret { width: 14px; display: inline-block; color: #8A9A9A; font-size: 10px; }
+#orgStructureView .org-tree-item .tname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#orgStructureView .org-tree-item .cnt { margin-left: auto; color: #A5B0B0; font-size: 11px; }
+#orgStructureView .org-tree-item.dept { padding-left: 34px; font-size: 12px; color: #666; }
+#orgStructureView .org-tree-item.dept.on { color: #007F84; }
+#orgStructureView .org-main { flex: 1; min-width: 0; background: #fff; border: 1px solid #EEF0F2; border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; }
+#orgStructureView .org-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #F0F2F4; }
+#orgStructureView .org-toolbar .org-search { width: 220px; }
+#orgStructureView .org-tool-icons { display: flex; gap: 4px; }
+#orgStructureView .org-table-wrap { flex: 1; overflow: auto; }
+#orgStructureView .org-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+#orgStructureView .org-table th { position: sticky; top: 0; z-index: 3; background: #FAFBFC; color: #8C99AA; font-weight: 400; text-align: left; padding: 10px 10px; border-bottom: 1px solid #EEF0F2; white-space: nowrap; }
+#orgStructureView .org-table td { padding: 10px; color: #333; border-bottom: 1px solid #F0F2F4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#orgStructureView .org-table th:first-child, #orgStructureView .org-table td:first-child { position: static; box-shadow: none; width: 36px; text-align: center; }
+#orgStructureView .org-table th:last-child, #orgStructureView .org-table td:last-child { position: static; box-shadow: none; width: 150px; }
+#orgStructureView .org-table tbody tr:hover { background: #FAFBFC; }
+#orgStructureView .org-table .org-check { width: 14px; height: 14px; }
+#orgStructureView .org-op { display: flex; gap: 12px; }
+#orgStructureView .org-op span { color: #00A6AB; cursor: pointer; }
+#orgStructureView .org-op span:hover { text-decoration: underline; }
+#orgStructureView .org-role-tag { display: inline-block; padding: 1px 8px; background: #EFF6F6; color: #007F84; border-radius: 10px; font-size: 11px; }
+#orgStructureView .org-role-none { color: #B0B8B8; }
+#orgStructureView .org-foot { padding: 10px 14px; border-top: 1px solid #F0F2F4; color: #8C99AA; font-size: 12px; }
+/* 状态开关 */
+.cm-switch { display: inline-block; width: 30px; height: 16px; border-radius: 10px; background: #D5DBDB; position: relative; cursor: pointer; vertical-align: middle; transition: background .18s; }
+.cm-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: left .18s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.cm-switch.on { background: #00A6AB; }
+.cm-switch.on::after { left: 16px; }
+
+/* ===== 通用弹窗（公司/负责人/用户） ===== */
+.cm-modal { position: fixed; inset: 0; z-index: 10030; display: flex; align-items: center; justify-content: center; }
+.cm-modal[hidden] { display: none !important; }
+.cm-modal .mask { position: absolute; inset: 0; background: rgba(31,35,41,.4); }
+.cm-modal .dialog { position: relative; background: #fff; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.16); display: flex; flex-direction: column; max-height: 88vh; }
+.cm-modal .hd { display: flex; align-items: center; padding: 14px 18px; border-bottom: 1px solid #EEF0F2; font-size: 15px; color: #1F2329; flex: none; }
+.cm-modal .hd .x { margin-left: auto; color: #8A9A9A; font-size: 20px; cursor: pointer; line-height: 1; }
+.cm-modal .bd { padding: 18px; overflow: auto; font-size: 13px; color: #4B5563; }
+.cm-modal .ft { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 18px; border-top: 1px solid #EEF0F2; flex: none; }
+.cm-modal .ft .btn { height: 32px; font-size: 13px; }
+/* 公司表单 */
+#cmCompanyModal .dialog { width: 620px; }
+.cm-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 18px; }
+/* 创建公司弹窗：字段单列，一个字段占一行 */
+#cmCompanyModal .cm-form-grid { grid-template-columns: 1fr; }
+/* 创建公司弹窗：字段名称 14px / rgb(50,53,53) / 400；输入提示灰色 400 */
+#cmCompanyModal .cm-field label { font-size: 14px; color: rgb(50, 53, 53); font-weight: 400; }
+#cmCompanyModal .cm-field .control::placeholder, #cmCompanyModal .cm-field textarea::placeholder { color: #8A9A9A; font-weight: 400; }
+.cm-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cm-field.full { grid-column: 1 / -1; }
+.cm-field label { font-size: 12px; color: #4B5563; }
+.cm-field label .req { color: #D9363E; margin-right: 3px; }
+.cm-field .control, .cm-field textarea { height: 34px; border: 1px solid #E3E7EA; border-radius: 4px; padding: 0 10px; font-size: 13px; color: #333; outline: none; width: 100%; box-sizing: border-box; }
+.cm-field textarea { height: 66px; padding: 8px 10px; resize: vertical; }
+.cm-field .control:focus, .cm-field textarea:focus { border-color: #00A6AB; }
+.cm-field .control[readonly], .cm-field textarea[readonly] { background: #F7F8FA; color: #666; }
+.cm-field.invalid .control { border-color: #D9363E; }
+.cm-owner-box { margin-top: 16px; padding: 12px 14px; background: #F5FAFA; border: 1px solid #DCEDED; border-radius: 6px; }
+.cm-owner-box .ob-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cm-owner-box .ob-hd b { font-size: 13px; color: #1F2329; font-weight: 500; }
+.cm-owner-box .ob-val { font-size: 13px; color: #333; }
+.cm-owner-box .ob-empty { color: #8A9A9A; }
+.cm-owner-box .ob-note { margin-top: 6px; font-size: 11px; color: #8A9A9A; }
+/* 公司负责人：文本框式选择组件 */
+.cm-owner-select { position: relative; }
+.cm-owner-select .control { padding-right: 32px; cursor: pointer; background: #fff; }
+.cm-owner-select .cm-owner-select-ico { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: #8A9A9A; pointer-events: none; }
+.cm-owner-select:hover .control { border-color: #00A6AB; }
+/* 创建态保持白底（覆盖全局 readonly 灰底规则），查看态 readonly 维持灰底 */
+#cmCompanyModal .cm-owner-select:not(.readonly) .control { background: #fff; color: #333; }
+.cm-owner-select.readonly .control { cursor: default; background: #F7F8FA; color: #333; }
+.cm-owner-select.readonly:hover .control { border-color: #E3E7EA; }
+.cm-field.invalid .cm-owner-select .control { border-color: #D9363E; }
+/* 折叠分区 */
+.cm-section { margin-top: 16px; border-top: 1px solid #EEF0F2; }
+.cm-section-hd { display: flex; align-items: center; gap: 6px; padding: 14px 0 2px; cursor: pointer; color: rgb(0, 166, 171); font-size: 14px; font-weight: 400; user-select: none; }
+.cm-section-arrow { width: 14px; height: 14px; color: #00A6AB; transition: transform .18s; flex: none; }
+.cm-section.open .cm-section-arrow { transform: rotate(90deg); }
+.cm-section-bd { display: none; padding-top: 14px; }
+.cm-section.open .cm-section-bd { display: block; }
+/* 选择负责人弹窗 */
+#cmOwnerModal .dialog { width: 680px; }
+#cmOwnerModal.fullscreen .dialog { width: 94vw; height: 92vh; max-height: 92vh; }
+#cmOwnerModal.fullscreen .bd { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#cmOwnerModal.fullscreen .cm-owner-table { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#cmOwnerModal.fullscreen .cm-owner-list { flex: 1; max-height: none; }
+.cm-owner-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.cm-owner-tools .btn { height: 32px; font-size: 13px; }
+.cm-owner-tools-right { display: flex; align-items: center; gap: 8px; }
+#cmOwnerModal .org-search { position: relative; width: 240px; }
+#cmOwnerModal .org-search input { width: 100%; height: 32px; padding: 0 34px 0 10px; box-sizing: border-box; border: 1px solid #E3E7EA; border-radius: 4px; font-size: 13px; color: #333; outline: none; }
+#cmOwnerModal .org-search input:focus { border-color: #00A6AB; }
+#cmOwnerModal .org-search button { position: absolute; right: 0; top: 0; width: 32px; height: 32px; border: 0; background: transparent; color: #8A9A9A; cursor: pointer; display: grid; place-items: center; }
+#cmOwnerModal .org-search button svg { width: 16px; height: 16px; }
+.cm-owner-ico-btn { width: 32px; height: 32px; border: 1px solid #E3E7EA; border-radius: 4px; background: #fff; color: #6B7785; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.cm-owner-ico-btn:hover { border-color: #00A6AB; color: #00A6AB; }
+.cm-owner-ico-btn svg { width: 16px; height: 16px; }
+.cm-owner-table { border: 1px solid #EEF0F2; border-radius: 6px; overflow: hidden; }
+.cm-owner-thead, .cm-owner-row { display: grid; grid-template-columns: 46px 1fr 1.2fr 1.6fr; align-items: center; }
+.cm-owner-thead { padding: 10px 14px; background: #FAFBFC; border-bottom: 1px solid #EEF0F2; color: #8C99AA; font-size: 12px; }
+.cm-owner-thead .sortable { display: inline-flex; align-items: center; gap: 4px; }
+.cm-owner-thead svg { width: 12px; height: 12px; }
+.cm-owner-list { max-height: 340px; overflow: auto; }
+.cm-owner-row { min-height: 46px; padding: 0 14px; border-bottom: 1px solid #F0F2F4; cursor: pointer; font-size: 13px; color: #333; }
+.cm-owner-row:last-child { border-bottom: 0; }
+.cm-owner-row:hover { background: #F5FAFA; }
+.cm-owner-row.sel { background: #E5F6F6; }
+.cm-owner-row input[type=radio] { accent-color: #00A6AB; width: 14px; height: 14px; cursor: pointer; }
+.cm-owner-row .o-name, .cm-owner-row .o-phone, .cm-owner-row .o-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 8px; }
+.cm-owner-empty { padding: 40px 12px; text-align: center; color: #8A9A9A; font-size: 13px; }
+.cm-owner-row.is-current { cursor: default; background: #FAFBFC; }
+.cm-owner-row.is-current:hover { background: #FAFBFC; }
+.cm-owner-row .o-cur-tag { display: inline-block; margin-left: 8px; padding: 1px 6px; background: #E5F6F6; color: #007F84; border-radius: 3px; font-size: 11px; font-weight: 400; }
+/* 变更负责人：精简上下文行（说明直接展示，不占视觉中心） */
+.cm-owner-context { display: none; margin-bottom: 12px; font-size: 13px; color: #4B5563; }
+#cmOwnerModal.changing .cm-owner-context { display: block; }
+.cm-owner-context .ctx-line { display: flex; align-items: center; line-height: 1.6; }
+.cm-owner-context .ctx-line b { color: #323535; font-weight: 500; }
+.cm-owner-context .ctx-gap { width: 18px; flex: none; }
+.cm-owner-context .ctx-note { margin-top: 5px; font-size: 12px; color: #8A9A9A; line-height: 1.7; }
+/* 变更确认弹窗 */
+#cmOwnerConfirmModal .dialog { width: 460px; }
+.cm-oc-summary { display: flex; align-items: center; gap: 12px; padding: 14px; background: #F5FAFA; border: 1px solid #DCEDED; border-radius: 6px; margin-bottom: 14px; }
+.cm-oc-summary .oc-person { flex: 1; min-width: 0; text-align: center; }
+.cm-oc-summary .oc-person .oc-label { font-size: 12px; color: #8A9A9A; }
+.cm-oc-summary .oc-person .oc-name { margin-top: 4px; font-size: 15px; color: #323535; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-oc-summary .oc-arrow { color: #00A6AB; font-size: 20px; flex: none; }
+.cm-oc-company { font-size: 13px; color: #4B5563; margin-bottom: 12px; }
+.cm-oc-company b { color: #323535; font-weight: 500; }
+.cm-oc-rules { font-size: 12px; color: #4B5563; line-height: 1.9; }
+.cm-oc-rules .oc-rules-hd { color: #323535; font-weight: 500; margin-bottom: 2px; }
+/* 变更记录（查看公司弹窗内） */
+.cm-change-log { display: none; margin-top: 16px; padding: 12px 14px; background: #FAFBFC; border: 1px solid #EEF0F2; border-radius: 6px; font-size: 12px; color: #4B5563; }
+.cm-change-log .cl-hd { color: #323535; font-weight: 500; margin-bottom: 6px; }
+.cm-change-log .cl-row { line-height: 1.9; }
+.cm-change-log .cl-row b { color: #323535; font-weight: 400; }
+/* 新建用户弹窗 */
+#cmNewUserModal .dialog { width: 440px; }
+#cmNewUserModal .cm-form-grid { grid-template-columns: 1fr; }
+#cmNewUserModal .ob-note { display: flex; align-items: flex-start; gap: 5px; color: #B0B8B8; }
+#cmNewUserModal .cmu-tip-ico { width: 14px; height: 14px; flex: none; margin-top: 1px; color: #B0B8B8; }
+
+/* ===== 添加成员抽屉 ===== */
+#cmMemberBackdrop { position: fixed; inset: 0; z-index: 10031; display: none; background: rgba(31,35,41,.4); }
+#cmMemberBackdrop.show { display: block; }
+#cmMemberBackdrop .cm-drawer { position: absolute; top: 0; right: 0; width: 520px; max-width: 94vw; height: 100%; background: #fff; display: flex; flex-direction: column; box-shadow: -8px 0 30px rgba(0,0,0,.14); }
+#cmMemberBackdrop .cm-drawer-hd { display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid #EEF0F2; font-size: 16px; color: #1F2329; flex: none; }
+#cmMemberBackdrop .cm-drawer-hd .x { margin-left: auto; color: #8A9A9A; font-size: 20px; cursor: pointer; }
+#cmMemberBackdrop .cm-drawer-bd { flex: 1; overflow: auto; padding: 20px; }
+#cmMemberBackdrop .cm-drawer-ft { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-top: 1px solid #EEF0F2; flex: none; }
+#cmMemberBackdrop .cm-drawer-ft .spacer { flex: 1; }
+#cmMemberBackdrop .cm-drawer-ft .btn { height: 34px; font-size: 13px; }
+#cmMemberBackdrop .cm-more-toggle { color: #00A6AB; cursor: pointer; font-size: 13px; margin: 18px 0 12px; display: inline-block; }
+#cmMemberBackdrop .cm-more-body { display: none; }
+#cmMemberBackdrop .cm-more-body.open { display: block; }
+.cm-access-tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; padding: 6px 8px; border: 1px solid #E3E7EA; border-radius: 4px; }
+.cm-access-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; background: #E5F6F6; color: #007F84; border-radius: 3px; font-size: 12px; }
+.cm-access-tag .x { cursor: pointer; color: #5FA9AB; }
+.cm-gender { display: flex; gap: 18px; align-items: center; height: 34px; }
+.cm-gender label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #333; cursor: pointer; }
+.cm-gender input { accent-color: #00A6AB; }
+</style>
+
+
+<!-- ===== 公司/成员管理：公司表单弹窗 ===== -->
+<div class="cm-modal" id="cmCompanyModal" hidden>
+  <div class="mask" onclick="cmCloseCompany()"></div>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="公司信息">
+    <div class="hd"><b id="cmCompanyTitle">创建公司</b><span class="x" onclick="cmCloseCompany()">×</span></div>
+    <div class="bd">
+      <!-- 主区：公司名称 + 公司负责人（必填） -->
+      <div class="cm-form-grid">
+        <div class="cm-field"><label><span class="req">*</span>公司名称</label><input class="control" id="cmF_name" placeholder="请输入" /></div>
+        <div class="cm-field" id="cmOwnerField">
+          <label><span class="req">*</span>负责人</label>
+          <div class="cm-owner-select" id="cmOwnerSelect">
+            <input class="control" id="cmOwnerVal" readonly placeholder="请选择负责人" />
+            <svg class="cm-owner-select-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>
+          </div>
+          <div class="ob-note" style="margin-top:4px; font-size:12px; color:#8A9A9A;">将自动授予「公司管理员」角色，拥有该公司全部数据权限。</div>
+        </div>
+      </div>
+      <!-- 分区：默认收起，可展开 -->
+      <div class="cm-section" id="cmMoreSection">
+        <div class="cm-section-hd" id="cmSectionToggle"><svg class="cm-section-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><span>更多</span></div>
+        <div class="cm-section-bd">
+          <div class="cm-form-grid">
+            <div class="cm-field"><label>公司简称</label><input class="control" id="cmF_short" placeholder="请输入" /></div>
+            <div class="cm-field"><label>联系人</label><input class="control" id="cmF_contact" placeholder="请输入" /></div>
+            <div class="cm-field"><label>联系电话</label><input class="control" id="cmF_phone" placeholder="请输入" /></div>
+            <div class="cm-field"><label>国家</label><input class="control" id="cmF_country" placeholder="请输入" /></div>
+            <div class="cm-field"><label>省</label><input class="control" id="cmF_province" placeholder="请输入" /></div>
+            <div class="cm-field"><label>市</label><input class="control" id="cmF_city" placeholder="请输入" /></div>
+            <div class="cm-field"><label>时区</label><input class="control" id="cmF_tz" placeholder="如 GMT+8" /></div>
+            <div class="cm-field full"><label>地址</label><input class="control" id="cmF_addr" placeholder="请输入" /></div>
+            <div class="cm-field full"><label>公司简介</label><textarea id="cmF_intro" placeholder="请输入"></textarea></div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-change-log" id="cmChangeLog">
+        <div class="cl-hd">变更记录</div>
+        <div class="cl-row">负责人变更：<b id="cmClFrom"></b> → <b id="cmClTo"></b></div>
+        <div class="cl-row">变更人：<b id="cmClBy"></b>　变更时间：<b id="cmClAt"></b></div>
+      </div>
+    </div>
+    <div class="ft">
+      <button type="button" class="btn" onclick="cmCloseCompany()">取消</button>
+      <button type="button" class="btn primary" id="cmCompanyOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 公司/成员管理：选择负责人弹窗 ===== -->
+<div class="cm-modal" id="cmOwnerModal" hidden>
+  <div class="mask" onclick="cmCloseOwner()"></div>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="选择负责人">
+    <div class="hd"><b id="cmOwnerTitle">选择负责人</b><span class="x" onclick="cmCloseOwner()">×</span></div>
+    <div class="bd">
+      <div class="cm-owner-context" id="cmOwnerContext">
+        <div class="ctx-line">
+          <span>公司：<b id="cmCtxCompany"></b></span>
+          <span class="ctx-gap"></span>
+          <span>当前负责人：<b id="cmCtxOldOwner"></b></span>
+        </div>
+        <div class="ctx-note">新负责人将自动授予「公司管理员」角色；原负责人仅撤销该角色，保留成员身份及其他角色。</div>
+      </div>
+      <div class="cm-owner-tools">
+        <button type="button" class="btn primary" id="cmNewUserBtn">新建用户</button>
+        <div class="cm-owner-tools-right">
+          <div class="org-search"><input id="cmOwnerSearch" placeholder="通过姓名/手机号/邮箱搜索" aria-label="搜索用户" /><button type="button" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div>
+          <button type="button" class="cm-owner-ico-btn" id="cmOwnerFullBtn" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+          <button type="button" class="cm-owner-ico-btn" id="cmOwnerRefreshBtn" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></button>
+        </div>
+      </div>
+      <div class="cm-owner-table">
+        <div class="cm-owner-thead">
+          <span></span>
+          <span class="sortable">姓名 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></span>
+          <span>手机号</span>
+          <span>邮箱</span>
+        </div>
+        <div class="cm-owner-list" id="cmOwnerList"></div>
+      </div>
+    </div>
+    <div class="ft">
+      <button type="button" class="btn" onclick="cmCloseOwner()">取消</button>
+      <button type="button" class="btn primary" id="cmOwnerOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 公司/成员管理：变更负责人确认弹窗 ===== -->
+<div class="cm-modal" id="cmOwnerConfirmModal" hidden>
+  <div class="mask" onclick="cmCloseOwnerConfirm()"></div>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="确认变更负责人">
+    <div class="hd"><b>确认变更负责人</b><span class="x" onclick="cmCloseOwnerConfirm()">×</span></div>
+    <div class="bd">
+      <div class="cm-oc-company">公司：<b id="cmOcCompany"></b></div>
+      <div class="cm-oc-summary">
+        <div class="oc-person"><div class="oc-label">原负责人</div><div class="oc-name" id="cmOcOld"></div></div>
+        <div class="oc-arrow">→</div>
+        <div class="oc-person"><div class="oc-label">新负责人</div><div class="oc-name" id="cmOcNew"></div></div>
+      </div>
+      <div class="cm-oc-rules">
+        <div class="oc-rules-hd">本次变更将：</div>
+        <div>1. 为新负责人建立负责人关系、加入可访问公司并授予「公司管理员」角色；</div>
+        <div>2. 仅撤销原负责人在本公司的「公司管理员」角色，其他角色与成员身份保留；</div>
+        <div>3. 记录变更人与变更时间，不影响原负责人在其他公司的角色。</div>
+      </div>
+    </div>
+    <div class="ft">
+      <button type="button" class="btn" onclick="cmCloseOwnerConfirm()">取消</button>
+      <button type="button" class="btn primary" id="cmOwnerConfirmOk">确认变更</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 公司/成员管理：新建用户弹窗 ===== -->
+<div class="cm-modal" id="cmNewUserModal" hidden>
+  <div class="mask" onclick="cmCloseNewUser()"></div>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="新建用户">
+    <div class="hd"><b>新建用户</b><span class="x" onclick="cmCloseNewUser()">×</span></div>
+    <div class="bd">
+      <div class="cm-form-grid">
+        <div class="cm-field"><label><span class="req">*</span>姓名</label><input class="control" id="cmU_name" placeholder="请输入" /></div>
+        <div class="cm-field"><label>性别</label><div class="cm-gender"><label><input type="radio" name="cmU_gender" value="男" /> 男</label><label><input type="radio" name="cmU_gender" value="女" /> 女</label></div></div>
+        <div class="cm-field"><label><span class="req">*</span>手机号</label><input class="control" id="cmU_phone" placeholder="请输入" /></div>
+        <div class="cm-field"><label><span class="req">*</span>邮箱</label><input class="control" id="cmU_email" placeholder="请输入" /></div>
+      </div>
+      <div class="ob-note" style="margin-top:12px;"><svg class="cmu-tip-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.2v4" stroke-linecap="round"/><circle cx="8" cy="4.7" r="0.75" fill="currentColor" stroke="none"/></svg>提示：初始密码为手机号后六位。</div>
+    </div>
+    <div class="ft">
+      <button type="button" class="btn" onclick="cmCloseNewUser()">取消</button>
+      <button type="button" class="btn primary" id="cmNewUserOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 公司/成员管理：添加成员抽屉 ===== -->
+<div id="cmMemberBackdrop">
+  <div class="cm-drawer" role="dialog" aria-modal="true" aria-label="添加成员">
+    <div class="cm-drawer-hd"><b id="cmMemberTitle">添加成员</b><span class="x" onclick="cmCloseMember()">×</span></div>
+    <div class="cm-drawer-bd">
+      <div class="cm-form-grid">
+        <div class="cm-field"><label><span class="req">*</span>姓名</label><input class="control" id="cmM_name" placeholder="请输入" /></div>
+        <div class="cm-field"><label>性别</label><div class="cm-gender"><label><input type="radio" name="cmM_gender" value="男" checked /> 男</label><label><input type="radio" name="cmM_gender" value="女" /> 女</label></div></div>
+        <div class="cm-field"><label><span class="req">*</span>手机号</label><input class="control" id="cmM_phone" placeholder="请输入" /></div>
+        <div class="cm-field"><label><span class="req">*</span>邮箱</label><input class="control" id="cmM_email" placeholder="请输入" /></div>
+        <div class="cm-field"><label><span class="req">*</span>部门</label><select class="control" id="cmM_dept"></select></div>
+        <div class="cm-field"><label>角色</label><select class="control" id="cmM_role"><option value="">请选择</option><option>公司管理员</option><option>业务经理</option><option>业务专员</option><option>财务</option></select></div>
+        <div class="cm-field full"><label>可访问公司</label><div class="cm-access-tags" id="cmM_accessTags"></div><select class="control" id="cmM_accessAdd" style="margin-top:6px;"><option value="">＋ 选择公司</option></select></div>
+      </div>
+      <span class="cm-more-toggle" id="cmMoreToggle">▾ 更多</span>
+      <div class="cm-more-body" id="cmMoreBody">
+        <div class="cm-form-grid">
+          <div class="cm-field"><label>员工类型</label><select class="control" id="cmM_empType"><option value="">请选择</option><option>正式</option><option>实习</option><option>外包</option></select></div>
+          <div class="cm-field"><label>直属上级</label><select class="control" id="cmM_leader"><option value="">请选择</option></select></div>
+          <div class="cm-field"><label>职位</label><input class="control" id="cmM_position" placeholder="请输入" /></div>
+          <div class="cm-field"><label>工作城市</label><select class="control" id="cmM_city"><option value="">请选择</option><option>上海</option><option>北京</option><option>深圳</option><option>杭州</option></select></div>
+          <div class="cm-field"><label>工号</label><input class="control" id="cmM_empNo" placeholder="请输入" /></div>
+          <div class="cm-field"><label>入职日期</label><input class="control" type="date" id="cmM_joinDate" /></div>
+        </div>
+      </div>
+    </div>
+    <div class="cm-drawer-ft">
+      <span style="font-size:12px;color:#666;display:inline-flex;align-items:center;gap:6px;">状态 <span class="cm-switch on" id="cmM_status" onclick="this.classList.toggle('on')"></span></span>
+      <span class="spacer"></span>
+      <button type="button" class="btn" onclick="cmCloseMember()">取消</button>
+      <button type="button" class="btn brand-outline" id="cmMemberSaveContinue">保存并继续添加</button>
+      <button type="button" class="btn primary" id="cmMemberOk">确认</button>
+    </div>
+  </div>
+</div>
+
+
+<script id="cmOrgScript">
+(function(){
+  /* ============ 数据模型（演示数据，独立命名空间） ============ */
+  // 用户池（全局唯一：手机号、邮箱）
+  var cmUsers = [
+    { id:'u1', name:'小一',     gender:'女', phone:'15500000001', email:'abc@123.com',  role:'公司管理员' },
+    { id:'u2', name:'业务员',   gender:'男', phone:'15500000003', email:'yyuRt@qq.com', role:'业务专员' },
+    { id:'u3', name:'林晓雯',   gender:'女', phone:'13800100001', email:'linxw@q.com',   role:'公司管理员' },
+    { id:'u4', name:'周子昂',   gender:'男', phone:'13800100002', email:'zhouza@q.com',  role:'业务经理' },
+    { id:'u5', name:'顾言川',   gender:'男', phone:'13800100003', email:'guyc@q.com',    role:'公司管理员' },
+    { id:'u6', name:'许清妍',   gender:'女', phone:'13800100004', email:'xuqy@q.com',    role:'财务' }
+  ];
+  // 公司（负责人 = 该公司公司管理员）
+  var cmCompanies = [
+    { id:'c1', name:'小一公司',        short:'小一',   ownerId:'u1', status:'启用', current:true,  contact:'小一', phone:'15500000001', country:'中国', province:'上海', city:'上海', tz:'GMT+8', addr:'', intro:'' },
+    { id:'c2', name:'系统管理',        short:'',       ownerId:'u3', status:'启用', current:false, contact:'', phone:'', country:'中国', province:'', city:'', tz:'GMT+8', addr:'', intro:'' },
+    { id:'c3', name:'Kamenking',       short:'',       ownerId:'u4', status:'启用', current:false, contact:'', phone:'', country:'', province:'', city:'', tz:'', addr:'', intro:'' },
+    { id:'c4', name:'大象游戏',        short:'',       ownerId:'u2', status:'启用', current:false, contact:'', phone:'', country:'', province:'', city:'', tz:'', addr:'', intro:'' },
+    { id:'c5', name:'红果剧场',        short:'',       ownerId:'u5', status:'启用', current:false, contact:'', phone:'', country:'', province:'', city:'', tz:'', addr:'', intro:'' },
+    { id:'c6', name:'12312312312312',  short:'',       ownerId:'u3', status:'启用', current:false, contact:'', phone:'', country:'', province:'', city:'', tz:'', addr:'', intro:'' },
+    { id:'c7', name:'新星公司',        short:'',       ownerId:'u6', status:'启用', current:false, contact:'', phone:'', country:'', province:'', city:'', tz:'', addr:'', intro:'' }
+  ];
+  // 成员关系（用户×公司×角色），部门即所属公司
+  var cmMembers = [
+    { id:'m1',  userId:'u1', company:'小一公司', dept:'小一公司', role:'公司管理员', active:true,  city:'',     joinDate:'' },
+    { id:'m2',  userId:'u2', company:'小一公司', dept:'业务部',   role:'业务专员',   active:true,  city:'',     joinDate:'' }
+  ];
+  var ROLES = ['公司管理员','业务经理','业务专员','财务'];
+  var COMPOOL = ['小一公司','系统管理','Kamenking','大象游戏','红果剧场','12312312312312','新星公司'];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function userById(id){ return cmUsers.find(function(u){return u.id===id;}) || null; }
+  function companyById(id){ return cmCompanies.find(function(c){return c.id===id;}) || null; }
+  function toast(msg){ if(window.showToast) window.showToast(msg); else alert(msg); }
+  function uniquePhone(phone, exceptId){ return !cmUsers.some(function(u){return u.phone===phone && u.id!==exceptId;}); }
+  function uniqueEmail(email, exceptId){ return !cmUsers.some(function(u){return u.email===email && u.id!==exceptId;}); }
+
+  /* ============ 公司管理列表 ============ */
+  var cmCompanyMode = 'create';   // create | view | edit
+  var cmCompanyEditId = null;
+  var cmPickedOwnerId = null;
+  var cmOwnerTarget = null;       // {type:'create'|'change', companyId}
+
+  function renderCompanies(){
+    var tb = $('cmCompanyRows');
+    if(!tb) return;
+    tb.innerHTML = cmCompanies.map(function(c){
+      var owner = userById(c.ownerId);
+      var ownerName = '<span class="cm-owner-link" data-owner="'+c.id+'">'+esc(owner?owner.name:'')+'</span>';
+      return '<tr>'
+        + '<td>'+esc(c.name)+'</td>'
+        + '<td>'+(c.short?esc(c.short):'-')+'</td>'
+        + '<td>'+ownerName+'</td>'
+        + '<td>'+esc(c.status)+'</td>'
+        + '<td>'+(c.current?'<span class="cmgmt-current">当前</span>':'')+'</td>'
+        + '<td><div class="cmgmt-op">'
+          + '<span data-act="view" data-id="'+c.id+'">查看</span>'
+          + '<span data-act="edit" data-id="'+c.id+'">编辑</span>'
+          + '<span data-act="owner" data-id="'+c.id+'">变更负责人</span>'
+        + '</div></td>'
+      + '</tr>';
+    }).join('');
+  }
+  window.cmRenderCompanies = renderCompanies;
+
+  function fillCompanyForm(c){
+    $('cmF_name').value = c?c.name:'';
+    $('cmF_short').value = c?(c.short||''):'';
+    $('cmF_contact').value = c?(c.contact||''):'';
+    $('cmF_phone').value = c?(c.phone||''):'';
+    $('cmF_country').value = c?(c.country||''):'';
+    $('cmF_province').value = c?(c.province||''):'';
+    $('cmF_city').value = c?(c.city||''):'';
+    $('cmF_tz').value = c?(c.tz||''):'';
+    $('cmF_addr').value = c?(c.addr||''):'';
+    $('cmF_intro').value = c?(c.intro||''):'';
+  }
+  function setFormReadonly(ro){
+    ['cmF_name','cmF_short','cmF_contact','cmF_phone','cmF_country','cmF_province','cmF_city','cmF_tz','cmF_addr','cmF_intro'].forEach(function(id){
+      var el=$(id); if(el){ if(ro) el.setAttribute('readonly','readonly'); else el.removeAttribute('readonly'); }
+    });
+  }
+  function setOwnerVal(){
+    var el = $('cmOwnerVal'); if(!el) return;
+    var u = cmPickedOwnerId?userById(cmPickedOwnerId):null;
+    el.value = u ? (u.name+' · '+u.phone+' · '+u.email) : '';
+    el.placeholder = u ? '' : '请选择负责人';
+    var fld = $('cmOwnerField'); if(fld) fld.classList.remove('invalid');
+  }
+  function fillChangeLog(c){
+    var log = $('cmChangeLog'); if(!log) return;
+    var has = mode_hasLog(c);
+    log.style.display = has?'block':'none';
+    if(has){
+      $('cmClFrom').textContent = c.prevOwnerName || '-';
+      $('cmClTo').textContent = (userById(c.ownerId)||{}).name || '-';
+      $('cmClBy').textContent = c.changedBy || '-';
+      $('cmClAt').textContent = c.changedAt || '-';
+    }
+  }
+  function mode_hasLog(c){ return !!(c && c.changedAt); }
+  function openCompanyModal(mode, id){
+    cmCompanyMode = mode; cmCompanyEditId = id||null;
+    var c = id?companyById(id):null;
+    var title = mode==='create'?'创建公司':(mode==='view'?'查看公司':'编辑公司');
+    $('cmCompanyTitle').textContent = title;
+    fillCompanyForm(c);
+    setFormReadonly(mode==='view');
+    $('cmF_name').parentElement.classList.remove('invalid');
+    // 负责人：创建/查看显示，编辑隐藏（编辑不含负责人）
+    var ofld = $('cmOwnerField');
+    if(mode==='edit'){ ofld.style.display='none'; }
+    else {
+      ofld.style.display='';
+      cmPickedOwnerId = c?c.ownerId:null;
+      setOwnerVal();
+      $('cmOwnerSelect').classList.toggle('readonly', mode==='view');
+    }
+    // 折叠分区：默认收起；查看/编辑且已有资料时自动展开
+    var sec = $('cmMoreSection');
+    sec.classList.remove('open');
+    if(mode!=='create' && c && [c.short,c.contact,c.phone,c.country,c.province,c.city,c.tz,c.addr,c.intro].some(function(v){return !!v;})){
+      sec.classList.add('open');
+    }
+    fillChangeLog(mode==='view'?c:null);
+    $('cmCompanyOk').style.display = mode==='view'?'none':'';
+    $('cmCompanyModal').hidden = false;
+  }
+  window.cmOpenCompany = openCompanyModal;
+  window.cmCloseCompany = function(){ $('cmCompanyModal').hidden = true; };
+
+  // 创建公司按钮
+  var createBtn = $('createCompanyBtn');
+  if(createBtn) createBtn.addEventListener('click',function(){ cmPickedOwnerId=null; openCompanyModal('create', null); });
+
+  // 文本框式负责人选择：点击弹出成员列表弹窗（查看态不可点）
+  $('cmOwnerSelect').addEventListener('click',function(){
+    if(cmCompanyMode==='view') return;
+    cmOwnerTarget = { type:'create' };
+    openOwnerModal();
+  });
+  // 折叠分区展开/收起
+  $('cmSectionToggle').addEventListener('click',function(){
+    $('cmMoreSection').classList.toggle('open');
+  });
+
+  $('cmCompanyOk').addEventListener('click',function(){
+    var name = $('cmF_name').value.trim();
+    if(!name){ $('cmF_name').parentElement.classList.add('invalid'); toast('请填写公司名称'); return; }
+    $('cmF_name').parentElement.classList.remove('invalid');
+    if(cmCompanyMode==='create' && !cmPickedOwnerId){
+      $('cmOwnerField').classList.add('invalid'); toast('请选择公司负责人'); return;
+    }
+    var data = {
+      name:name, short:$('cmF_short').value.trim(), contact:$('cmF_contact').value.trim(), phone:$('cmF_phone').value.trim(),
+      country:$('cmF_country').value.trim(), province:$('cmF_province').value.trim(), city:$('cmF_city').value.trim(),
+      tz:$('cmF_tz').value.trim(), addr:$('cmF_addr').value.trim(), intro:$('cmF_intro').value.trim()
+    };
+    if(cmCompanyMode==='create'){
+      data.id = 'c'+(Date.now()); data.ownerId = cmPickedOwnerId; data.status='启用'; data.current=false;
+      cmCompanies.push(data);
+      if(cmPickedOwnerId){ ensureManagerRelation(cmPickedOwnerId, data.name); }
+      toast('公司创建成功');
+    } else if(cmCompanyMode==='edit'){
+      var c = companyById(cmCompanyEditId);
+      if(c){ Object.keys(data).forEach(function(k){ c[k]=data[k]; }); }
+      toast('公司信息已保存');
+    }
+    cmCloseCompany(); renderCompanies(); orgRenderAll();
+  });
+
+  // 公司管理列表事件委托
+  var cmBody = $('cmCompanyRows');
+  if(cmBody) cmBody.addEventListener('click',function(e){
+    var ol = e.target.closest('[data-owner]');
+    if(ol){ openOrgMemberDetail(ol.getAttribute('data-owner')); return; }
+    var op = e.target.closest('[data-act]');
+    if(!op) return;
+    var act = op.getAttribute('data-act'), id = op.getAttribute('data-id');
+    if(act==='view') openCompanyModal('view', id);
+    else if(act==='edit') openCompanyModal('edit', id);
+    else if(act==='owner'){ cmOwnerTarget={type:'change',companyId:id}; openOwnerModal(); }
+  });
+
+  /* ============ 负责人关系维护 ============ */
+  function ensureManagerRelation(userId, companyName){
+    // 建立：加入可访问公司 + 授予该公司公司管理员角色（成员关系中存在即视为已建立）
+    var exist = cmMembers.find(function(m){return m.userId===userId && m.company===companyName;});
+    if(!exist){ cmMembers.push({ id:'m'+(Date.now()), userId:userId, company:companyName, dept:companyName, role:'公司管理员', active:true, city:'', joinDate:'' }); }
+    else { exist.role = '公司管理员'; }
+  }
+  function revokeManagerOnly(userId, companyName){
+    // 原负责人：仅撤销该公司的"公司管理员"角色，其他角色保留，成员身份保留
+    var list = cmMembers.filter(function(m){return m.userId===userId && m.company===companyName;});
+    var mgr = list.filter(function(m){return m.role==='公司管理员';});
+    if(mgr.length){ cmMembers = cmMembers.filter(function(m){ return !(m.userId===userId && m.company===companyName && m.role==='公司管理员'); }); }
+  }
+
+  /* ============ 选择负责人弹窗（参考图1） ============ */
+  var cmOwnerSelectedId = null;
+  function openOwnerModal(){
+    var changing = cmOwnerTarget && cmOwnerTarget.type==='change';
+    // 从公司表单进入时保留已选负责人，便于修改
+    cmOwnerSelectedId = (!changing && cmOwnerTarget && cmOwnerTarget.type==='create') ? (cmPickedOwnerId||null) : null;
+    $('cmOwnerSearch').value='';
+    var m = $('cmOwnerModal');
+    m.classList.toggle('changing', !!changing);
+    $('cmOwnerTitle').textContent = changing ? '变更负责人' : '选择负责人';
+    if(changing){
+      var c = companyById(cmOwnerTarget.companyId);
+      var oldU = c ? userById(c.ownerId) : null;
+      $('cmCtxCompany').textContent = c ? c.name : '';
+      $('cmCtxOldOwner').textContent = oldU ? oldU.name : '';
+    }
+    m.hidden=false;
+    renderOwnerList();
+  }
+  window.cmCloseOwner = function(){ $('cmOwnerModal').hidden=true; };
+  function renderOwnerList(){
+    var q = $('cmOwnerSearch').value.trim().toLowerCase();
+    var list = cmUsers.filter(function(u){ return !q || u.phone.toLowerCase().indexOf(q)>=0 || u.email.toLowerCase().indexOf(q)>=0 || u.name.toLowerCase().indexOf(q)>=0; });
+    var box = $('cmOwnerList');
+    var changing = cmOwnerTarget && cmOwnerTarget.type==='change';
+    var curId = changing ? (companyById(cmOwnerTarget.companyId)||{}).ownerId : null;
+    if(!list.length){ box.innerHTML='<div class="cm-owner-empty">未找到匹配用户，可点击「新建用户」</div>'; }
+    else {
+      box.innerHTML = list.map(function(u){
+        var isCur = (u.id===curId);
+        return '<label class="cm-owner-row'+(cmOwnerSelectedId===u.id?' sel':'')+(isCur?' is-current':'')+'" data-uid="'+u.id+'">'
+          + '<span class="o-check"><input type="radio" name="cmOwnerRadio" '+(cmOwnerSelectedId===u.id?'checked':'')+(isCur?' disabled':'')+' /></span>'
+          + '<span class="o-name">'+esc(u.name)+(isCur?'<span class="o-cur-tag">当前负责人</span>':'')+'</span>'
+          + '<span class="o-phone">'+esc(u.phone)+'</span>'
+          + '<span class="o-email">'+esc(u.email)+'</span>'
+        + '</label>';
+      }).join('');
+    }
+  }
+  $('cmOwnerSearch').addEventListener('input', renderOwnerList);
+  // 搜索图标按钮
+  var cmOwnerSearchBtn = $('cmOwnerModal').querySelector('.org-search button');
+  if(cmOwnerSearchBtn) cmOwnerSearchBtn.addEventListener('click', renderOwnerList);
+  // 全屏 / 刷新
+  $('cmOwnerFullBtn').addEventListener('click',function(){
+    var m = $('cmOwnerModal');
+    m.classList.toggle('fullscreen');
+    this.title = this.getAttribute('aria-label') = m.classList.contains('fullscreen') ? '退出全屏' : '全屏';
+  });
+  $('cmOwnerRefreshBtn').addEventListener('click',function(){
+    $('cmOwnerSearch').value='';
+    renderOwnerList();
+    toast('列表已刷新');
+  });
+  $('cmOwnerList').addEventListener('click',function(e){
+    var row = e.target.closest('[data-uid]');
+    if(!row || row.classList.contains('is-current')) return;
+    cmOwnerSelectedId = row.getAttribute('data-uid');
+    [].forEach.call($('cmOwnerList').querySelectorAll('.cm-owner-row'),function(r){ r.classList.toggle('sel', r.getAttribute('data-uid')===cmOwnerSelectedId); });
+    var radio = row.querySelector('input'); if(radio) radio.checked=true;
+  });
+  $('cmOwnerOk').addEventListener('click',function(){
+    if(!cmOwnerSelectedId){ toast('请选择一位负责人'); return; }
+    if(cmOwnerTarget && cmOwnerTarget.type==='change'){
+      var c = companyById(cmOwnerTarget.companyId);
+      if(!c) return;
+      if(c.ownerId===cmOwnerSelectedId){ toast('该用户已是当前负责人'); return; }
+      // 打开变更确认弹窗
+      var oldU = userById(c.ownerId), newU = userById(cmOwnerSelectedId);
+      $('cmOcCompany').textContent = c.name;
+      $('cmOcOld').textContent = oldU ? oldU.name : '-';
+      $('cmOcNew').textContent = newU ? newU.name : '-';
+      cmCloseOwner();
+      $('cmOwnerConfirmModal').hidden = false;
+      return;
+    }
+    cmPickedOwnerId = cmOwnerSelectedId;
+    setOwnerVal();
+    cmCloseOwner();
+  });
+
+  /* ============ 变更负责人：确认后执行 ============ */
+  window.cmCloseOwnerConfirm = function(){ $('cmOwnerConfirmModal').hidden = true; };
+  $('cmOwnerConfirmOk').addEventListener('click',function(){
+    var target = cmOwnerTarget;
+    var newId = cmOwnerSelectedId;
+    if(!target || target.type!=='change' || !newId){ cmCloseOwnerConfirm(); return; }
+    var c = companyById(target.companyId);
+    if(!c){ cmCloseOwnerConfirm(); return; }
+    var oldOwner = c.ownerId;
+    var oldU = userById(oldOwner), newU = userById(newId);
+    if(oldOwner) revokeManagerOnly(oldOwner, c.name);          // 原负责人：仅撤公司管理员角色
+    ensureManagerRelation(newId, c.name);                      // 新负责人：关系+可访问+公司管理员
+    c.prevOwnerName = oldU ? oldU.name : '-';
+    c.ownerId = newId;
+    c.changedBy = 'Administrator'; c.changedAt = new Date().toLocaleString('zh-CN');
+    cmCloseOwnerConfirm();
+    toast('负责人已变更为 '+(newU?newU.name:''));
+    renderCompanies(); orgRenderAll();
+    if(!$('cmCompanyModal').hidden && cmCompanyMode==='view') fillChangeLog(c);
+  });
+
+  /* ============ 新建用户弹窗 ============ */
+  window.cmCloseNewUser = function(){ $('cmNewUserModal').hidden=true; };
+  $('cmNewUserBtn').addEventListener('click',function(){
+    $('cmU_name').value=''; $('cmU_phone').value=''; $('cmU_email').value='';
+    [].forEach.call($('cmNewUserModal').querySelectorAll('input[name=cmU_gender]'),function(r){ r.checked=false; });
+    $('cmNewUserModal').hidden=false;
+  });
+  $('cmNewUserOk').addEventListener('click',function(){
+    var name=$('cmU_name').value.trim(), phone=$('cmU_phone').value.trim(), email=$('cmU_email').value.trim();
+    var gender=($('cmNewUserModal').querySelector('input[name=cmU_gender]:checked')||{}).value||'男';
+    if(!name||!phone||!email){ toast('请填写姓名、手机号、邮箱'); return; }
+    if(!uniquePhone(phone)){ toast('手机号已存在，不允许重复保存'); return; }
+    if(!uniqueEmail(email)){ toast('邮箱已存在，不允许重复保存'); return; }
+    var u={ id:'u'+(Date.now()), name:name, gender:gender, phone:phone, email:email, role:'公司管理员' };
+    cmUsers.push(u);
+    cmOwnerSelectedId=u.id; cmPickedOwnerId=u.id;
+    cmCloseNewUser(); renderOwnerList();
+    if(!$('cmOwnerModal').hidden){ /* 保持负责人弹窗打开并选中新用户 */ }
+    setOwnerVal();
+    toast('用户已创建并选中，角色默认为公司管理员');
+  });
+
+  /* ============ 组织架构：树 + 成员列表 ============ */
+  var orgFilter = { company:'全部', dept:'全部', query:'' };
+  var orgExpanded = {};
+  function orgRenderTree(){
+    var box=$('orgTreeList'); if(!box) return;
+    var q=($('orgTreeSearch').value||'').trim();
+    var html='<div class="org-tree-item'+(orgFilter.company==='全部'&&orgFilter.dept==='全部'?' on':'')+'" data-type="all"><span class="caret"></span><span class="tname">全部成员</span><span class="cnt">'+cmMembers.length+'</span></div>';
+    COMPOOL.forEach(function(co){
+      var compMembers = cmMembers.filter(function(m){return m.company===co;});
+      if(q && co.indexOf(q)<0 && !compMembers.some(function(m){return (m.dept||'').indexOf(q)>=0;})) return;
+      var ex = orgExpanded[co]!==false;
+      // 只显示该公司下实际有成员的部门（去重），避免空部门冗余
+      var depts = compMembers.map(function(m){return m.dept||m.company;}).filter(function(d,idx,arr){return d && arr.indexOf(d)===idx;});
+      html += '<div class="org-tree-item'+(orgFilter.company===co&&orgFilter.dept==='全部'?' on':'')+'" data-type="company" data-company="'+esc(co)+'">'
+        + '<span class="caret">'+(ex?'▾':'▸')+'</span><span class="tname">'+esc(co)+'</span><span class="cnt">'+compMembers.length+'</span></div>';
+      if(ex){
+        depts.forEach(function(d){
+          var cnt=compMembers.filter(function(m){return (m.dept||m.company)===d;}).length;
+          if(q && d.indexOf(q)<0) return;
+          html += '<div class="org-tree-item dept'+(orgFilter.company===co&&orgFilter.dept===d?' on':'')+'" data-type="dept" data-company="'+esc(co)+'" data-dept="'+esc(d)+'"><span class="caret"></span><span class="tname">'+esc(d)+'</span><span class="cnt">'+cnt+'</span></div>';
+        });
+      }
+    });
+    box.innerHTML=html;
+  }
+  function orgFilteredMembers(){
+    var q=($('orgMemberSearch').value||'').trim().toLowerCase();
+    return cmMembers.filter(function(m){
+      var u=userById(m.userId)||{};
+      if(orgFilter.company!=='全部' && m.company!==orgFilter.company) return false;
+      if(orgFilter.dept!=='全部' && m.dept!==orgFilter.dept) return false;
+      if(q && ((u.name||'').toLowerCase().indexOf(q)<0 && (u.phone||'').indexOf(q)<0 && (u.email||'').toLowerCase().indexOf(q)<0)) return false;
+      return true;
+    });
+  }
+  function orgRenderMembers(){
+    var tb=$('orgMemberRows'); if(!tb) return;
+    var list=orgFilteredMembers();
+    tb.innerHTML = list.map(function(m,i){
+      var u=userById(m.userId)||{};
+      var sw='<span class="cm-switch'+(m.active?' on':'')+'" data-act="switch" data-id="'+m.id+'"></span>';
+      var role = m.role ? '<span class="org-role-tag">'+esc(m.role)+'</span>' : '<span class="org-role-none">无角色</span>';
+      return '<tr>'
+        + '<td><input type="checkbox" class="org-check" /></td>'
+        + '<td>'+(i+1)+'</td>'
+        + '<td>'+esc(u.name||'')+'</td>'
+        + '<td>'+sw+'</td>'
+        + '<td>'+esc(u.gender||'')+'</td>'
+        + '<td>'+esc(u.phone||'')+'</td>'
+        + '<td>'+esc(u.email||'')+'</td>'
+        + '<td>'+esc(m.dept||m.company||'')+'</td>'
+        + '<td>'+role+'</td>'
+        + '<td>'+esc(m.city||'-')+'</td>'
+        + '<td>'+esc(m.joinDate||'-')+'</td>'
+        + '<td><div class="org-op"><span data-act="edit" data-id="'+m.id+'">编辑</span><span data-act="pwd" data-id="'+m.id+'">重置密码</span><span data-act="more" data-id="'+m.id+'">更多</span></div></td>'
+      + '</tr>';
+    }).join('');
+    $('orgCount').textContent='共 '+list.length+' 人';
+  }
+  window.orgRenderAll = function(){ orgRenderTree(); orgRenderMembers(); renderCompanies(); };
+  $('orgTreeList').addEventListener('click',function(e){
+    var it=e.target.closest('.org-tree-item'); if(!it) return;
+    var type=it.getAttribute('data-type');
+    if(type==='company'){
+      var co=it.getAttribute('data-company');
+      if(e.target.classList.contains('caret')){ orgExpanded[co]=(orgExpanded[co]===false); orgRenderTree(); return; }
+      orgFilter.company=co; orgFilter.dept='全部';
+    } else if(type==='dept'){
+      orgFilter.company=it.getAttribute('data-company'); orgFilter.dept=it.getAttribute('data-dept');
+    } else { orgFilter.company='全部'; orgFilter.dept='全部'; }
+    orgRenderTree(); orgRenderMembers();
+  });
+  $('orgTreeSearch').addEventListener('input',orgRenderTree);
+  $('orgMemberSearch').addEventListener('input',orgRenderMembers);
+  $('orgMemberRows').addEventListener('click',function(e){
+    var sw=e.target.closest('[data-act="switch"]');
+    if(sw){ var m=cmMembers.find(function(x){return x.id===sw.getAttribute('data-id');}); if(m){m.active=!m.active; orgRenderMembers();} return; }
+    var op=e.target.closest('[data-act]'); if(!op) return;
+    var act=op.getAttribute('data-act'), id=op.getAttribute('data-id');
+    if(act==='edit'){ openMemberDrawer('edit', id); }
+    else if(act==='pwd'){ var mm=cmMembers.find(function(x){return x.id===id;}); var uu=mm?userById(mm.userId):null; toast(uu?('已重置 '+uu.name+' 的密码为手机号后六位'):'重置密码'); }
+    else if(act==='more'){ if(window.confirm('确认将该成员从本公司移除？此操作不会删除系统账号。')){ cmMembers=cmMembers.filter(function(x){return x.id!==id;}); orgRenderAll(); toast('已从公司移除成员'); } }
+  });
+  $('orgCheckAll').addEventListener('change',function(){
+    var on=this.checked; [].forEach.call($('orgMemberRows').querySelectorAll('.org-check'),function(c){c.checked=on;});
+  });
+  function openOrgMemberDetail(companyId){
+    var c=companyById(companyId); if(!c) return;
+    orgFilter.company=c.name; orgFilter.dept='全部';
+    if(typeof showOrgStructure==='function') showOrgStructure();
+    orgRenderTree(); orgRenderMembers();
+    toast('已定位到 '+c.name+' 的成员');
+  }
+  $('orgAddMemberBtn').addEventListener('click',function(){ openMemberDrawer('create', null); });
+
+  /* ============ 添加/编辑成员抽屉 ============ */
+  var mmAccess=[];
+  function fillDeptSelect(){
+    var sel=$('cmM_dept');
+    sel.innerHTML='<option value="">请选择</option>'+COMPOOL.map(function(c){return '<option>'+esc(c)+'</option>';}).join('');
+    var add=$('cmM_accessAdd');
+    add.innerHTML='<option value="">＋ 选择公司</option>'+COMPOOL.map(function(c){return '<option>'+esc(c)+'</option>';}).join('');
+    var lead=$('cmM_leader');
+    lead.innerHTML='<option value="">请选择</option>'+cmUsers.map(function(u){return '<option>'+esc(u.name)+'</option>';}).join('');
+  }
+  function renderAccessTags(){
+    $('cmM_accessTags').innerHTML = mmAccess.length ? mmAccess.map(function(c){return '<span class="cm-access-tag">'+esc(c)+' <span class="x" data-c="'+esc(c)+'">×</span></span>';}).join('') : '<span style="color:#B0B8B8;font-size:12px;">未选择（选填）</span>';
+  }
+  function openMemberDrawer(mode, id){
+    fillDeptSelect(); mmAccess=[];
+    $('cmMemberTitle').textContent = mode==='edit'?'编辑成员':'添加成员';
+    var m = id?cmMembers.find(function(x){return x.id===id;}):null;
+    var u = m?userById(m.userId):null;
+    $('cmM_name').value=u?u.name:'';
+    $('cmM_phone').value=u?u.phone:'';
+    $('cmM_email').value=u?u.email:'';
+    var g=(u&&u.gender==='女')?'女':'男';
+    var gd=$('cmMemberBackdrop').querySelector('input[name=cmM_gender][value='+g+']'); if(gd) gd.checked=true;
+    $('cmM_dept').value=m?(m.dept||m.company):'';
+    $('cmM_role').value=m?(m.role||''):'';
+    $('cmM_empType').value=''; $('cmM_leader').value=''; $('cmM_position').value=''; $('cmM_city').value=m?(m.city||''):''; $('cmM_empNo').value=''; $('cmM_joinDate').value=m?(m.joinDate||''):'';
+    $('cmM_status').classList.toggle('on', m?m.active:true);
+    $('cmMoreBody').classList.remove('open'); $('cmMoreToggle').textContent='▾ 更多';
+    $('cmMemberBackdrop').classList.add('show');
+    $('cmMemberBackdrop').dataset.mode=mode; $('cmMemberBackdrop').dataset.id=id||'';
+  }
+  window.cmCloseMember=function(){ $('cmMemberBackdrop').classList.remove('show'); };
+  $('cmMoreToggle').addEventListener('click',function(){
+    var b=$('cmMoreBody'), open=b.classList.toggle('open');
+    this.textContent=(open?'▴ 收起':'▾ 更多');
+  });
+  $('cmM_accessTags').addEventListener('click',function(e){
+    var x=e.target.closest('[data-c]'); if(!x) return;
+    mmAccess=mmAccess.filter(function(c){return c!==x.getAttribute('data-c');}); renderAccessTags();
+  });
+  $('cmM_accessAdd').addEventListener('change',function(){
+    var v=this.value; if(v && mmAccess.indexOf(v)<0){ mmAccess.push(v); } this.value=''; renderAccessTags();
+  });
+  $('cmMemberBackdrop').addEventListener('click',function(e){ if(e.target.id==='cmMemberBackdrop') cmCloseMember(); });
+
+  function saveMember(keepOpen){
+    var name=$('cmM_name').value.trim(), phone=$('cmM_phone').value.trim(), email=$('cmM_email').value.trim(), dept=$('cmM_dept').value;
+    if(!name||!phone||!email||!dept){ toast('请填写姓名、手机号、邮箱、部门（必填）'); return false; }
+    var mode=$('cmMemberBackdrop').dataset.mode, id=$('cmMemberBackdrop').dataset.id;
+    var editM = id?cmMembers.find(function(x){return x.id===id;}):null;
+    var editUid = editM?editM.userId:null;
+    if(!uniquePhone(phone, editUid)){ toast('手机号已存在，不允许重复保存'); return false; }
+    if(!uniqueEmail(email, editUid)){ toast('邮箱已存在，不允许重复保存'); return false; }
+    var gender=($('cmMemberBackdrop').querySelector('input[name=cmM_gender]:checked')||{}).value||'男';
+    var role=$('cmM_role').value, city=$('cmM_city').value, joinDate=$('cmM_joinDate').value;
+    var active=$('cmM_status').classList.contains('on');
+    var u;
+    if(editUid){ u=userById(editUid); u.name=name; u.gender=gender; u.phone=phone; u.email=email; }
+    else { u={ id:'u'+(Date.now()), name:name, gender:gender, phone:phone, email:email, role:role }; cmUsers.push(u); }
+    if(editM){ editM.dept=dept; editM.company=dept; editM.role=role; editM.city=city; editM.joinDate=joinDate; editM.active=active; mmAccess.forEach(function(co){ if(!cmMembers.some(function(x){return x.userId===u.id&&x.company===co;})) cmMembers.push({id:'m'+(Date.now()),userId:u.id,company:co,dept:co,role:role,active:true,city:'',joinDate:''}); }); }
+    else { cmMembers.push({ id:'m'+(Date.now()), userId:u.id, company:dept, dept:dept, role:role, active:active, city:city, joinDate:joinDate }); mmAccess.forEach(function(co){ if(co!==dept) cmMembers.push({id:'m'+(Date.now()),userId:u.id,company:co,dept:co,role:role,active:true,city:'',joinDate:''}); }); }
+    orgFilter.company='全部'; orgFilter.dept='全部'; orgRenderAll();
+    toast(mode==='edit'?'成员信息已保存':'成员添加成功');
+    if(keepOpen){
+      $('cmM_name').value=''; $('cmM_phone').value=''; $('cmM_email').value=''; mmAccess=[]; renderAccessTags();
+      $('cmMemberBackdrop').dataset.mode='create'; $('cmMemberBackdrop').dataset.id='';
+      $('cmMemberTitle').textContent='添加成员';
+      return true;
+    }
+    cmCloseMember(); return true;
+  }
+  $('cmMemberOk').addEventListener('click',function(){ saveMember(false); });
+  $('cmMemberSaveContinue').addEventListener('click',function(){ saveMember(true); });
+
+  /* ============ 初始化 ============ */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(!$('cmCompanyModal').hidden) cmCloseCompany();
+      if(!$('cmOwnerModal').hidden) cmCloseOwner();
+      if(!$('cmOwnerConfirmModal').hidden) cmCloseOwnerConfirm();
+      if(!$('cmNewUserModal').hidden) cmCloseNewUser();
+      if($('cmMemberBackdrop').classList.contains('show')) cmCloseMember();
+    }
+  });
+  renderCompanies();
+  orgRenderTree();
+})();
+</script>
+
 </body>
 </html>
